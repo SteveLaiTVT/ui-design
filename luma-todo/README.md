@@ -6,11 +6,11 @@
 
 ## 先看界面
 
-在线体验 [商务版](https://stevelaitvt.github.io/ui-design/todo/) · [经典版](https://stevelaitvt.github.io/ui-design/classic/) · [三端对比](https://stevelaitvt.github.io/ui-design/todo/?preview=all)
+公开版本 [商务版](https://stevelaitvt.github.io/ui-design/todo/) · [经典版](https://stevelaitvt.github.io/ui-design/classic/) · [三端对比](https://stevelaitvt.github.io/ui-design/todo/?preview=all)
 
 下载 [商务版](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Todo.zip) 或 [经典版](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Todo-Classic.zip)，分别解压，直接打开其中的 **Luma-Todo.html**。演示数据均为虚构，选择车次、回复助手等操作只更改示例，不会产生真实预订或发送消息。
 
-- **商务版**支持添加和编辑任务、拆分步骤、交接、确认与撤回。按 `N` 添加，按 `/` 搜索，按 `Esc` 关闭面板。在「示例空间」切换到「个人清单」可从空白开始。
+- **商务版**支持语音和文字录入、步骤拆分、任务交接、确认与撤回。按 `N` 打字，按 `Shift + N` 打开完整表单，按 `/` 搜索，按 `Esc` 关闭面板。在「示例空间」切换到「个人清单」可从空白开始。
 - **经典版**以助手协作为中心，保留原始视觉风格和进展视图。业务逻辑与商务版共用一套本地服务。
 - 通过空间菜单切换外观或打开「多端预览」，可以同时查看手机、折叠屏和平板布局。
 
@@ -21,6 +21,26 @@
 ![三种屏幕上的任务概览](../docs/images/devices.webp)
 
 </details>
+
+## 说件事
+
+点声波，允许麦克风后直接说。说完可以点「说好了」，或停顿后单独说「就这些」。只有浏览器返回可识别的完整结束语时才会自动保存。普通停顿不会提交。切换到键盘可以接着写，回车提交，`Shift + Enter` 换行。点「手动填写」可单独设置步骤和负责人。
+
+| 输入 | 清单里的结果 |
+| --- | --- |
+| 给小林回电话 | 新增一行，可以撤销 |
+| 下周五去上海出差，从杭州坐高铁，帮我找会场附近的酒店，每晚不超过 600 元，先别订 | 提取时间、路线、房费上限和预订限制，列出交通、住宿和汇总三个步骤 |
+| 帮我看看周六去杭州的高铁 | 先保存，接着问出发地。点「稍后再说」后可在任务详情里继续补充 |
+
+在示例空间点键盘，再点「体验语音示例」，可以跳过麦克风。独立页面支持 `?capture=demo` 和 `?capture=text` 两个入口。前者使用示例空间，不会启用麦克风。多端对比用 `?preview=all`。
+
+**语音与保存**。Web Speech API 的可用性取决于浏览器、权限和网络。优先使用 HTTPS 或本机回环地址。浏览器可能把音频交给其识别服务，Luma 本身只保存文字和提取出的任务信息。取消录入、切换到后台或离开页面会停止收音。未提交的新任务草稿只在当前页面内保留，刷新后会丢失。录入时间不会创建系统闹钟。
+
+**应用内的整理助手**。没有接入模型时，页面使用 [本地中文规则](src/intake.ts) 生成标题、要点、步骤和一个必要问题。原话会保留在任务说明中。单文件不携带 API 密钥，不会自行联系外部模型。需要接入真实助手时，宿主可实现 `window.lumaTaskAgent.organize`，参数和返回类型见 `TaskAgent` 和 `TaskOutline`。只有提交时才调用一次，输入包括本次描述、当前空间的助手标识与分工、语言和取消信号。宿主负责告知用户数据去向并保护访问凭据。
+
+返回的标题最多 88 字，步骤最多 30 项，每项不超过 96 字。每条要点包含 `kind` 和 `text`，支持 `time`、`route`、`budget` 和 `note`。可选的 `question` 用来追问，`suggestedOwner` 仅能建议已有助手。超时或返回内容无效时使用本地整理并提示。关闭整理面板会发出取消信号。
+
+**执行与分工**。录入后先由用户持有，协作空间的其他成员可以读到任务。点「交给助手」或指定人名才会放入相应的执行队列。已有的时间和限制会随任务出现在 `task_get` 和 `work_queue` 里。示例中的助手只演示分工。
 
 ## 使用本机 MCP
 
@@ -65,6 +85,6 @@ npm run start:todo
 
 商务版在 [src](src/)，经典版在 [classic/src](classic/src/)，共享状态转换在 [src/state.ts](src/state.ts)，协议与 SQLite 存储在 [service](service/)。构建结果位于 `luma-todo/release/`。修改后可用 `npm run build -w luma-todo` 重建。
 
-使用 `npm run test:mcp` 检查事务冲突、并发认领、助手交接、用户决定和重启持久化。用 `npm run test:browser -- todo` 检查任务操作、预览和小屏边界。两者的浏览器部分都需要 Chromium。
+用 `npm test -w luma-todo` 检查文字整理与任务保存，用 `npm run test:browser -- todo capture` 检查模拟语音事件、键盘、追问和跨屏布局。使用 `npm run test:mcp` 检查事务冲突、并发认领、助手交接、用户决定和重启持久化。用 `npm run test:browser -- todo` 检查任务操作、预览和小屏边界。两者的浏览器部分都需要 Chromium。
 
 [返回合集](../README.md) · [MIT 许可](../LICENSE) · [第三方声明](../luma-ui/THIRD_PARTY.md)
