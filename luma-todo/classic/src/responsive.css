@@ -1,0 +1,1585 @@
+@media (max-height: 905px) and (min-width: 730px) {
+  .app {
+    --section: 25px;
+  }
+  .app-header {
+    height: calc(78px + env(safe-area-inset-top));
+  }
+  .intro {
+    padding-block: 23px 24px;
+  }
+  .intro h1 {
+    font-size: 36px;
+  }
+  .intro .lead {
+    margin-top: 10px;
+  }
+  .question {
+    min-height: 134px;
+    padding-block: 19px;
+  }
+  .art-sky {
+    height: clamp(323px, 23.5vw, 413px);
+    background-position: 50% 90%;
+  }
+  .task-row {
+    min-height: 87px;
+    padding-block: 13px;
+  }
+}
+@media (max-height: 789px) and (min-width: 730px) {
+  .app {
+    --section: 18px;
+  }
+  .app-header {
+    height: calc(68px + env(safe-area-inset-top));
+  }
+  .art-sky {
+    height: 310px;
+    background-position: 50% 94%;
+  }
+  .intro {
+    padding-block: 16px 18px;
+  }
+  .intro h1 {
+    font-size: 32px;
+  }
+  .intro .lead {
+    margin-top: 7px;
+  }
+  .question {
+    min-height: 115px;
+    padding-block: 15px;
+  }
+  .question .art {
+    width: 82px;
+    height: 82px;
+  }
+  .question-copy strong {
+    font-size: 20px;
+    margin-block: 5px 3px;
+  }
+  .task-row {
+    min-height: 77px;
+    padding-block: 10px;
+  }
+  .task-row .art {
+    width: 54px;
+    height: 54px;
+  }
+  .task-row + .task-row:before {
+    left: 95px;
+  }
+  .section-title {
+    margin-bottom: 8px;
+  }
+  .browse {
+    padding-bottom: 28px;
+  }
+}
+@media (max-width: 1080px) {
+  main {
+    width: calc(100% - 76px);
+  }
+  .app-header {
+    padding-inline: 32px;
+  }
+  .question {
+    gap: 15px;
+  }
+  .question-copy strong {
+    font-size: 21px;
+  }
+  .task-row {
+    gap: 16px;
+    padding-inline: 18px;
+  }
+  .task-row + .task-row:before {
+    left: 93px;
+  }
+  .meter {
+    width: 18%;
+    gap: 12px;
+  }
+  .workers {
+    width: 13%;
+  }
+  .question .art {
+    height: 82px;
+    width: 82px;
+  }
+  .art-sky {
+    background-position: 62% 80%;
+  }
+  .tabs button {
+    font-size: 14px;
+    gap: 7px;
+    padding-inline: 14px;
+  }
+  .agent {
+    gap: 13px;
+    padding-inline: 19px;
+  }
+  .agent > .portrait {
+    --size: 60px;
+  }
+  .next {
+    margin-left: 2px;
+  }
+}
+@media (max-width: 900px) {
+  .app-header {
+    padding-inline: 24px;
+  }
+  .brand {
+    font-size: 23px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 33px;
+    height: 33px;
+  }
+  .toolbar {
+    gap: 6px;
+  }
+  .tabs button {
+    height: 36px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+  .tabs button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .space-pill {
+    height: 38px;
+    padding: 0 12px;
+    gap: 5px;
+  }
+  .space-pill svg:first-child {
+    display: none;
+  }
+  .art-sky {
+    height: 333px;
+    background-position: 67% 80%;
+  }
+  .intro {
+    padding-block: 20px;
+  }
+  .intro h1 {
+    font-size: 33px;
+  }
+  main {
+    width: calc(100% - 50px);
+  }
+  .app {
+    --radius: 22px;
+    --section: 23px;
+  }
+  .task-row {
+    gap: 14px;
+    min-height: 87px;
+    padding: 13px 17px;
+  }
+  .task-row .art {
+    height: 55px;
+    width: 55px;
+  }
+  .task-row + .task-row:before {
+    left: 85px;
+  }
+  .question {
+    min-height: 132px;
+    padding: 19px 20px 19px 14px;
+    gap: 15px;
+  }
+  .question .primary-button {
+    gap: 6px;
+    padding-inline: 15px;
+    font-size: 13px;
+  }
+  .question-copy strong {
+    font-size: 20px;
+  }
+  .question .art {
+    width: 74px;
+    height: 74px;
+  }
+  .question-context,
+  .body-copy .summary {
+    font-size: 13px;
+  }
+  .body-copy strong {
+    font-size: 16px;
+  }
+  .task-row .workers {
+    width: 11%;
+  }
+  .task-row .workers .who {
+    font-size: 0;
+  }
+  .task-row .workers :is(.who, .faces) {
+    justify-content: flex-start;
+  }
+  .task-row .meter {
+    width: 20%;
+    gap: 9px;
+  }
+  .agent > .portrait {
+    --size: 57px;
+  }
+  .agent small {
+    font-size: 13px;
+  }
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) {
+  --radius: 22px;
+  --section: 23px;
+  --safe-x: max(env(safe-area-inset-left), env(safe-area-inset-right));
+  --pad: max(17px, var(--safe-x));
+  --dock-bottom: max(15px, env(safe-area-inset-bottom));
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .dock {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: var(--dock-bottom);
+  translate: -50%;
+  width: 100%;
+  pointer-events: none;
+}
+[data-geometry='phone'] .dock .tabs {
+  width: min(335px, 100% - 52px);
+  margin-inline: auto;
+}
+.dock .tabs {
+  --glass-color: color-mix(in srgb, var(--surface) 78%, transparent);
+  --glass-depth: 0 14px 26px #16243b17, 0 1px 8px #22285214, inset 0 1px 2px #ffffff52;
+  pointer-events: auto;
+  padding: 5px;
+  position: relative;
+  isolation: isolate;
+}
+[data-mode='dark'] .dock .tabs {
+  --glass-color: #2b3041ad;
+  --glass-depth: 0 14px 26px #01030d51, inset 0 1px 1px #ffffff16;
+}
+[data-solid='true'] .dock .tabs {
+  --glass-color: var(--surface);
+}
+.dock .tabs button {
+  flex: auto;
+  min-height: 48px;
+  padding-inline: 5px;
+  gap: 6px;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 550;
+}
+.dock .tabs button[aria-current] {
+  background: var(--soft);
+  color: var(--tint);
+  font-weight: 650;
+  box-shadow: none;
+}
+.dock .tabs button svg {
+  height: 18px;
+  width: 18px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .browse {
+  padding-bottom: calc(var(--dock-bottom) + 84px);
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .app-header {
+  height: calc(66px + env(safe-area-inset-top));
+  padding-inline: calc(var(--pad) + 2px) var(--pad);
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) main {
+  width: auto;
+  margin: 0 var(--pad);
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .toolbar {
+  gap: 5px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .brand {
+  font-size: 22px;
+  gap: 6px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .brand img {
+  width: 31px;
+  height: 31px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .space-pill {
+  height: 35px;
+  gap: 4px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table'])
+  .space-pill
+  svg:first-child {
+  display: none;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .lead {
+  font-size: 13px;
+  gap: 9px;
+  min-height: 28px;
+  margin-top: 9px;
+  letter-spacing: -0.01em;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .lead .faces {
+  --size: 26px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .intro {
+  padding: 17px 2px 19px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .intro h1 {
+  font-size: 29px;
+  letter-spacing: -0.04em;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .art-sky {
+  height: 280px;
+  background-position: 77% 55%;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .art-sky:before {
+  background: linear-gradient(90deg, #edf8ffc9 0%, #edf8ff90 44%, #edf8ff00 87%);
+}
+[data-mode='dark'] :is([data-geometry='phone'], [data-geometry='book']) .art-sky:before {
+  background: linear-gradient(90deg, #171b30dd, #171b3099 50%, transparent);
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .section-title {
+  margin: 0 3px 8px 4px;
+  min-height: 30px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .section-title h2 {
+  font-size: 17px;
+  gap: 8px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .filter {
+  font-size: 12px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .filter > span {
+  max-width: 100px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .toast {
+  bottom: calc(var(--dock-bottom) + 75px);
+}
+:is([data-geometry='phone'], [data-geometry='book']) .agents {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .agent {
+  padding: 18px 16px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .agent b {
+  font-size: 16px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .agent-foot {
+  font-size: 12px;
+  margin-top: 6px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .question {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 13px 11px;
+  padding: 17px 17px 16px 12px;
+  min-height: auto;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .question-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .question-copy strong {
+  font-size: 18px;
+  margin: 6px 0;
+  line-height: 1.47;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .question-meta {
+  font-size: 12px;
+  gap: 7px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .decision-flag {
+  gap: 5px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .decision-flag svg {
+  width: 14px;
+  height: 14px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .question-context {
+  font-size: 13px;
+  line-height: 1.6;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .question .art {
+  width: 64px;
+  height: 64px;
+  align-self: start;
+  margin-top: 4px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .question .primary-button {
+  grid-column: 2;
+  width: fit-content;
+  min-height: 36px;
+  height: 36px;
+  font-size: 13px;
+  padding-inline: 15px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .question .primary-button svg {
+  width: 16px;
+}
+:is([data-geometry='phone'], [data-geometry='book']) .sheet .task-row,
+[data-geometry='table'] .sheet .task-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto 14px;
+  grid-template-rows: auto auto auto;
+  column-gap: 10px;
+  row-gap: 5px;
+  align-items: center;
+  padding: 16px 14px 16px 11px;
+  min-height: 99px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table'])
+  .task-row
+  + .task-row:before {
+  inset-inline: 72px 16px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .art {
+  width: 51px;
+  height: 51px;
+  grid-area: 1/1/4/2;
+  margin-bottom: 6px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .body-copy {
+  display: contents;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .name {
+  grid-area: 1/2/2/4;
+  min-width: 0;
+  gap: 6px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .body-copy strong {
+  font-size: 15px;
+  line-height: 1.38;
+  font-weight: 625;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .summary {
+  grid-area: 2/2/3/5;
+  font-size: 12.5px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .workers {
+  grid-area: 3/2/4/3;
+  width: auto;
+  min-width: 0;
+  margin-top: 3px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .who {
+  font-size: 11px;
+  gap: 6px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .who .portrait,
+.sheet .task-row .workers .faces {
+  --size: 21px;
+}
+[data-geometry='wide'] .sheet .task-row .workers .faces {
+  --size: 32px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .meter {
+  grid-area: 3/3/4/5;
+  width: 122px;
+  gap: 8px;
+  margin-top: 3px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .meter .track i {
+  height: 5px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .track {
+  gap: 3px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .fraction {
+  font-size: 12px;
+  min-width: 28px;
+  gap: 3px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .finished-tag {
+  grid-area: 3/3/4/5;
+  justify-self: end;
+  font-size: 12px;
+  margin-top: 3px;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .sheet .next {
+  grid-area: 1/4/2/5;
+  height: 15px;
+  width: 15px;
+  justify-self: end;
+}
+:is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .parallel {
+  font-size: 10px;
+  padding: 1px 6px;
+}
+@media (max-width: 369px) {
+  [data-geometry='phone'] {
+    --pad: 12px;
+    --section: 16px;
+  }
+  [data-geometry='phone'] .question {
+    grid-template-columns: 52px minmax(0, 1fr);
+    column-gap: 8px;
+    padding: 15px 13px 15px 9px;
+  }
+  [data-geometry='phone'] .question .art {
+    width: 52px;
+    height: 52px;
+  }
+  [data-geometry='phone'] .question-copy strong {
+    font-size: 16px;
+  }
+  [data-geometry='phone'] .question-context {
+    font-size: 12px;
+  }
+  [data-geometry='phone'] .sheet .task-row {
+    column-gap: 7px;
+    grid-template-columns: 41px minmax(0, 1fr) auto 13px;
+    row-gap: 4px;
+    padding: 14px 12px 14px 9px;
+    min-height: 92px;
+  }
+  [data-geometry='phone'] .sheet .art {
+    width: 42px;
+    height: 42px;
+  }
+  [data-geometry='phone'] .task-row + .task-row:before {
+    left: 56px;
+  }
+  [data-geometry='phone'] .sheet .meter {
+    width: 106px;
+  }
+  .dock .tabs button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 525px) and (max-width: 729px) {
+  [data-geometry='phone'] {
+    --pad: 27px;
+  }
+  [data-geometry='phone'] .question {
+    display: flex;
+    gap: 14px;
+  }
+  [data-geometry='phone'] .question-copy {
+    flex: 1;
+  }
+  [data-geometry='phone'] .art-sky {
+    background-position: 65% 60%;
+  }
+  [data-geometry='phone'] .sheet .task-row {
+    column-gap: 14px;
+    row-gap: 5px;
+    grid-template-columns: 57px minmax(0, 1fr) auto auto 16px;
+    grid-template-rows: auto auto;
+    min-height: 81px;
+  }
+  [data-geometry='phone'] .sheet .art {
+    grid-area: 1/1/3/2;
+    margin: 0;
+  }
+  [data-geometry='phone'] .sheet .name {
+    grid-area: 1/2/2/3;
+  }
+  [data-geometry='phone'] .sheet .summary {
+    grid-area: 2/2/3/3;
+  }
+  [data-geometry='phone'] .sheet .workers {
+    grid-area: 1/3/3/4;
+  }
+  [data-geometry='phone'] .sheet .who {
+    font-size: 0;
+    gap: 0;
+  }
+  [data-geometry='phone'] .sheet .workers .faces,
+  [data-geometry='phone'] .sheet .who .portrait {
+    --size: 26px;
+  }
+  [data-geometry='phone'] .sheet .meter,
+  [data-geometry='phone'] .sheet .finished-tag {
+    grid-area: 1/4/3/5;
+    width: 94px;
+  }
+  [data-geometry='phone'] .sheet .next {
+    grid-area: 1/5/3/6;
+  }
+  [data-geometry='phone'] .parallel {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .modal {
+    --side: 21px;
+    margin: auto auto 0;
+    border-radius: 26px 26px 0 0;
+    width: 100%;
+    animation: rise 0.23s ease-out;
+  }
+  .modal-surface {
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .modal-head {
+    padding-block: 15px;
+  }
+  .modal-head h2,
+  .inline-head {
+    font-size: 18px;
+  }
+  .modal-body {
+    padding-block: 4px 22px;
+  }
+  .task-modal {
+    margin: 0;
+    border-radius: 0;
+  }
+  .task-modal .modal-surface {
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .task-modal .modal-head {
+    padding-block: 12px;
+  }
+  .task-heading h2,
+  .bio h2 {
+    font-size: 22px;
+  }
+  .task-heading .art,
+  .bio .portrait {
+    width: 59px;
+    height: 59px;
+  }
+  .modal-body .step {
+    gap: 12px;
+  }
+  .step-line strong {
+    font-size: 14px;
+  }
+  .step-body .step-line .who {
+    font-size: 11px;
+  }
+  .step-result p,
+  .state-line {
+    font-size: 13px;
+  }
+  .ask-title {
+    font-size: 21px;
+    margin-top: 9px;
+  }
+  .options {
+    margin: 16px 0 8px;
+  }
+  .option {
+    padding: 15px 13px;
+    gap: 10px;
+  }
+  .option-copy b {
+    font-size: 15px;
+  }
+  .dialog-foot {
+    padding-block: 12px 16px;
+  }
+  .dialog-foot > * {
+    padding-inline: 12px;
+  }
+  .search-modal {
+    margin: calc(env(safe-area-inset-top) + 9px) auto auto;
+    width: calc(100% - 16px);
+    border-radius: 23px;
+  }
+  .mode-picks button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .write textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 355px) {
+  .modal {
+    --side: 16px;
+  }
+  .modal .who {
+    font-size: 11px;
+  }
+  .step-line {
+    gap: 3px;
+  }
+  .step-body .who .portrait {
+    --size: 20px;
+  }
+  .mode-picks button svg {
+    display: none;
+  }
+  .option {
+    padding: 12px 10px;
+  }
+}
+
+.filter-menu.up {
+  top: auto;
+  bottom: calc(100% + 9px);
+}
+.pop .menu-item span,
+.step-result p,
+.goal,
+.answer,
+.entry,
+.option-copy,
+.bio,
+.ask-title,
+.result > span,
+.callout,
+.waiting-info,
+.outcome,
+.contributors,
+.who {
+  overflow-wrap: anywhere;
+}
+.pop .menu-item span {
+  flex: 1;
+  min-width: 0;
+  padding-block: 9px;
+}
+.question-meta,
+.name,
+.goal,
+.entry,
+.contributors > div,
+.bio > div,
+.task-heading > div,
+.agents,
+.meter,
+.step-line strong,
+.agent,
+.agent > span {
+  min-width: 0;
+}
+.pop .menu-item .portrait {
+  --size: 25px;
+}
+.questions {
+  grid-template-columns: minmax(0, 1fr);
+}
+.agent-view .task-row .body-copy .summary {
+  overflow: hidden;
+}
+.agent-view .task-row .meter {
+  width: auto;
+}
+.workers {
+  overflow: hidden;
+  padding: 3px 2px;
+}
+.agent-view .meter .fraction {
+  white-space: nowrap;
+}
+.filter-menu {
+  overscroll-behavior: contain;
+}
+.workspace-pop {
+  max-height: calc(100dvh - env(safe-area-inset-top) - 106px);
+}
+@media (max-width: 729px) {
+  html {
+    scrollbar-width: none;
+  }
+  .app[data-geometry='phone'] .app-header {
+    z-index: 12;
+  }
+  .app[data-geometry='phone'] .sheet .task-row {
+    padding-block: 13px;
+  }
+}
+@media (max-height: 750px) {
+  [data-geometry='phone'] .intro {
+    padding-block: 10px 15px;
+  }
+  [data-geometry='phone'] .intro h1 {
+    font-size: 26px;
+  }
+  [data-geometry='phone'] .lead {
+    margin-top: 6px;
+  }
+  [data-geometry='phone'] .app-header {
+    height: calc(59px + env(safe-area-inset-top));
+  }
+  [data-geometry='phone'] .question {
+    padding-block: 13px;
+    row-gap: 9px;
+  }
+  [data-geometry='phone'] .sheet .task-row {
+    min-height: 88px;
+  }
+}
+:is([data-geometry='book'], [data-geometry='table']) {
+  --section: 16px;
+  --pad: 14px;
+  --radius: 19px;
+  --dock-bottom: max(9px, env(safe-area-inset-bottom));
+  --gutter: 18px;
+  --other-w: calc(100vw - var(--split) - var(--hinge));
+  --other-h: calc(100dvh - var(--split) - var(--hinge));
+}
+:is([data-geometry='book'], [data-geometry='table']) .workspace {
+  display: grid;
+  position: relative;
+  height: 100dvh;
+  gap: var(--hinge);
+  overflow: hidden;
+}
+[data-geometry='book'] .workspace {
+  grid-template-columns: var(--split) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+[data-geometry='table'] .workspace {
+  grid-template-rows: var(--split) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+:is([data-geometry='book'], [data-geometry='table']) :is(.browse, .second) {
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+:is([data-geometry='book'], [data-geometry='table']) .browse {
+  scroll-padding-bottom: 90px;
+}
+.second {
+  background: var(--surface);
+  padding: calc(20px + env(safe-area-inset-top)) var(--gutter) calc(22px + env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
+}
+.hinge {
+  background: linear-gradient(90deg, #161927, #222633 18%, #11131c 52%, #262835 86%, #171922);
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: var(--hinge);
+  pointer-events: none;
+}
+[data-geometry='table'] .hinge {
+  inset: var(--split) 0 auto;
+  height: var(--hinge);
+  width: 100%;
+  background: linear-gradient(#131821, #232738 20%, #141621 55%, #262b38 80%, #151926);
+}
+[data-geometry='book'] .dock .tabs {
+  width: min(315px, 100% - 29px);
+  margin-inline: auto;
+}
+[data-geometry='book'] .dock {
+  width: var(--split);
+  left: calc(var(--split) / 2);
+}
+:is([data-geometry='book'], [data-geometry='table']) .dock .tabs button {
+  min-height: 42px;
+  font-size: 12px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .dock .tabs button svg {
+  height: 16px;
+  width: 16px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .app-header {
+  height: calc(57px + env(safe-area-inset-top));
+}
+:is([data-geometry='book'], [data-geometry='table']) .intro {
+  padding-block: 12px 16px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .intro h1 {
+  font-size: 26px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .lead {
+  margin-top: 7px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .question {
+  grid-template-columns: 49px minmax(0, 1fr) 13px;
+  gap: 9px;
+  min-height: 86px;
+  padding: 12px 14px 12px 10px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .question .art {
+  width: 49px;
+  height: 49px;
+  align-self: center;
+  margin-top: 0;
+}
+:is([data-geometry='book'], [data-geometry='table']) .question .question-copy strong {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 5px 0 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+:is([data-geometry='book'], [data-geometry='table']) .question .primary-button,
+:is([data-geometry='book'], [data-geometry='table']) .question-context {
+  display: none;
+}
+:is([data-geometry='book'], [data-geometry='table']) .compact-next {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: var(--dim);
+}
+:is([data-geometry='book'], [data-geometry='table']) :is(.question, .agent)[aria-current] {
+  box-shadow:
+    inset 0 0 0 1.5px var(--color),
+    var(--shadow);
+}
+:is([data-geometry='book'], [data-geometry='table'])
+  :is(.question, .agent, .task-row)[aria-current]
+  :is(.compact-next, .next) {
+  color: var(--tint);
+}
+:is([data-geometry='book'], [data-geometry='table']) .sheet .task-row[aria-current] {
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color) 58%, transparent);
+  border-radius: var(--radius);
+}
+:is([data-geometry='book'], [data-geometry='table']) .sheet .task-row[aria-current]:before,
+:is([data-geometry='book'], [data-geometry='table']) .task-row[aria-current] + .task-row:before {
+  display: none;
+}
+:is([data-geometry='book'], [data-geometry='table']) .sheet .task-row {
+  grid-template-columns: 43px minmax(0, 1fr) auto 14px;
+  min-height: 91px;
+  padding: 11px 13px 11px 9px;
+  gap: 3px 8px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .task-row + .task-row:before {
+  left: 59px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .sheet .art {
+  width: 43px;
+  height: 43px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .sheet .meter {
+  width: 102px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .section-title {
+  margin-bottom: 6px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .section-title h2 {
+  font-size: 16px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .inline-head {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  padding-bottom: 13px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+.second .task-heading,
+.second .bio {
+  gap: 13px;
+}
+.second .task-heading h2,
+.second .bio h2 {
+  font-size: 20px;
+  margin: 2px 0 0;
+}
+.second .task-heading .art,
+.second .bio .portrait {
+  width: 52px;
+  height: 52px;
+}
+.second .goal {
+  font-size: 14px;
+  padding-top: 12px;
+}
+.second :is(.needs-inline, .waiting-info, .outcome) {
+  margin-top: 15px;
+  padding: 13px 16px;
+  border-radius: 16px;
+}
+.second .needs-inline b {
+  margin-block: 5px 8px;
+  font-size: 15px;
+}
+.second .steps {
+  padding-block: 20px;
+}
+.second .steps-title {
+  margin-bottom: 16px;
+}
+.second .steps-title .meter {
+  width: 42%;
+  gap: 9px;
+}
+.second .step {
+  gap: 10px;
+}
+.second .step-line strong {
+  font-size: 14px;
+}
+.second .step-line .who {
+  font-size: 11px;
+}
+.second .step:not(:last-child) {
+  padding-bottom: 14px;
+}
+.second .entry {
+  font-size: 13px;
+}
+.second .agent-view .task-row {
+  padding-inline: 0;
+  gap: 8px;
+}
+.second .agent-view .result {
+  padding-inline: 1px;
+}
+.second .agent-view .next {
+  width: 15px;
+}
+.second .agent-view .task-row .body-copy strong {
+  font-size: 14px;
+}
+.second .agent-view .task-row .body-copy .summary {
+  font-size: 12px;
+}
+.second .agent-view .task-row .meter {
+  width: auto;
+}
+[data-geometry='book'] .toast {
+  left: calc(var(--split) + var(--hinge) + var(--other-w) / 2);
+  max-width: calc(var(--other-w) - 20px);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  font-size: 13px;
+}
+[data-geometry='book'] .modal {
+  inset: 0 0 0 calc(var(--split) + var(--hinge));
+  margin: auto;
+  width: min(500px, var(--other-w) - 20px);
+  border-radius: 23px;
+  --side: 17px;
+}
+[data-geometry='book'] .modal-surface {
+  max-height: calc(100dvh - 30px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+:is([data-geometry='book'], [data-geometry='table']) .modal-head {
+  padding-block: 12px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .modal-head h2 {
+  font-size: 17px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .ask-title {
+  font-size: 19px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .dialog-foot {
+  padding-block: 12px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .dialog-foot > * {
+  font-size: 13px;
+  padding-inline: 10px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .option-copy b {
+  font-size: 14px;
+}
+:is([data-geometry='book'], [data-geometry='table']) .option {
+  padding: 12px;
+  gap: 9px;
+}
+[data-geometry='book'] .mode-picks button {
+  font-size: 12px;
+  gap: 4px;
+}
+[data-geometry='book'] .mini-task {
+  font-size: 13px;
+}
+[data-geometry='book'] .callout {
+  gap: 9px;
+  padding: 12px;
+}
+[data-geometry='book'] .callout > span {
+  width: 35px;
+  height: 35px;
+}
+[data-geometry='book'] .callout h3 {
+  font-size: 15px;
+}
+@media (max-width: 720px) {
+  [data-geometry='book'] {
+    --pad: 10px;
+    --gutter: 14px;
+  }
+  [data-geometry='book'] .mode-picks button svg {
+    display: none;
+  }
+  [data-geometry='book'] .sheet .task-row {
+    column-gap: 6px;
+  }
+  [data-geometry='book'] .sheet .body-copy strong {
+    font-size: 14px;
+  }
+  [data-geometry='book'] .team-filter .filter > span {
+    max-width: 84px;
+  }
+  [data-geometry='book'] .lead {
+    font-size: 12px;
+  }
+  [data-geometry='book'] .lead .faces {
+    --size: 22px;
+  }
+  [data-geometry='book'] .dock .tabs button {
+    gap: 4px;
+    font-size: 12px;
+  }
+  [data-geometry='book'] .dock .tabs svg {
+    width: 15px;
+    height: 15px;
+  }
+  [data-geometry='book'] .agent {
+    padding-inline: 12px;
+    gap: 11px;
+  }
+}
+@media (min-width: 890px) {
+  [data-geometry='book'] {
+    --pad: 20px;
+    --gutter: 25px;
+  }
+  [data-geometry='book'] .intro {
+    padding-block: 16px 19px;
+  }
+  [data-geometry='book'] .question {
+    padding-block: 16px;
+  }
+  [data-geometry='book'] .sheet .task-row {
+    gap: 6px 11px;
+    padding-block: 14px;
+  }
+}
+
+[data-geometry='table'] {
+  --pad: 20px;
+  --gutter: 24px;
+  --section: 12px;
+}
+[data-geometry='table'] .browse {
+  padding-bottom: 20px;
+  scroll-padding-top: 68px;
+  scroll-padding-bottom: 12px;
+}
+[data-geometry='table'] .dock {
+  z-index: 13;
+  top: calc(9px + env(safe-area-inset-top));
+  bottom: auto;
+  width: min(275px, 100% - 334px);
+}
+[data-geometry='table'] .dock .tabs {
+  padding: 3px;
+  --glass-depth: 0 1px 6px #1d476709, inset 0 1px 1px #ffffff54;
+  --glass-color: color-mix(in srgb, var(--surface) 65%, transparent);
+}
+[data-geometry='table'] .app-header {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--page) 32%, transparent);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+[data-geometry='table'] .dock .tabs button {
+  min-height: 32px;
+  height: 33px;
+}
+[data-geometry='table'] .intro {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 9px 1px 12px;
+}
+[data-geometry='table'] .intro h1 {
+  font-size: 22px;
+}
+[data-geometry='table'] .lead {
+  font-size: 12px;
+  margin: 0;
+}
+[data-geometry='table'] .lead .faces {
+  --size: 23px;
+}
+[data-geometry='table'] .art-sky {
+  height: 230px;
+  background-position: 62% 75%;
+}
+[data-geometry='table'] .question {
+  min-height: 67px;
+  padding: 9px 15px;
+  gap: 13px;
+}
+[data-geometry='table'] .question-copy {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+[data-geometry='table'] .question-copy .question-meta {
+  font-size: 12px;
+}
+[data-geometry='table'] .question-copy strong {
+  margin: 0 !important;
+}
+[data-geometry='table'] .question .art {
+  width: 43px;
+  height: 43px;
+}
+[data-geometry='table'] .sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+[data-geometry='table'] .sheet .task-row {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+[data-geometry='table'] .task-row + .task-row:before {
+  display: none;
+}
+[data-geometry='table'] .section-title {
+  min-height: 27px;
+  margin-bottom: 5px;
+}
+[data-geometry='table'] .filter {
+  height: 27px;
+}
+[data-geometry='table'] .second {
+  padding-top: 16px;
+}
+[data-geometry='table'] .detail-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 34px;
+  align-items: start;
+}
+[data-geometry='table'] .detail-summary {
+  position: sticky;
+  top: 0;
+}
+[data-geometry='table'] .inline-head {
+  display: none;
+}
+[data-geometry='table'] .steps {
+  padding-top: 0;
+}
+[data-geometry='table'] .workspace-pop {
+  max-height: calc(var(--split) - 73px);
+}
+[data-geometry='table'] .modal {
+  inset: calc(var(--split) + var(--hinge)) 0 0;
+  margin: auto;
+  width: min(597px, 100% - 30px);
+  --side: 20px;
+  border-radius: 22px;
+}
+[data-geometry='table'] .modal-surface {
+  max-height: calc(var(--other-h) - 19px - env(safe-area-inset-bottom));
+}
+[data-geometry='table'] .modal-body {
+  padding-block: 5px 15px;
+}
+[data-geometry='table'] .modal-head {
+  padding-block: 9px;
+}
+[data-geometry='table'] .modal .options {
+  margin: 10px 0 7px;
+  gap: 7px;
+}
+[data-geometry='table'] .dialog-foot {
+  padding-block: 8px 12px;
+}
+[data-geometry='table'] .second .agent-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 17px 26px;
+}
+[data-geometry='table'] .agent-view .bio {
+  grid-column: 1/-1;
+  padding: 0;
+}
+[data-geometry='table'] .second .agent-view section {
+  margin: 0;
+}
+[data-geometry='table'] .agent {
+  padding: 14px;
+}
+@media (min-width: 985px) {
+  [data-geometry='table'] .sheet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-geometry='table'] .second {
+    padding-inline: max(25px, (100% - var(--main-max)) / 2);
+  }
+  [data-geometry='table'] main {
+    margin-inline: auto;
+    width: min(var(--main-max), 100% - 54px);
+  }
+}
+@media (max-width: 620px) {
+  [data-geometry='table'] {
+    --pad: 13px;
+    --gutter: 16px;
+  }
+  [data-geometry='table'] .sheet,
+  [data-geometry='table'] .detail-content,
+  [data-geometry='table'] .second .agent-view {
+    display: block;
+  }
+  [data-geometry='table'] .sheet .task-row + .task-row {
+    margin-top: 9px;
+  }
+  [data-geometry='table'] .question-copy {
+    display: block;
+  }
+  [data-geometry='table'] .intro {
+    display: block;
+  }
+  [data-geometry='table'] .dock {
+    top: auto;
+    bottom: 9px;
+    width: min(280px, 100% - 24px);
+  }
+  [data-geometry='table'] .dock .tabs {
+    --glass-color: color-mix(in srgb, var(--surface) 90%, transparent);
+    box-shadow: var(--lifted);
+  }
+  [data-geometry='table'] .second {
+    padding-bottom: 70px;
+  }
+  [data-geometry='table'] .detail-summary {
+    position: static;
+  }
+  [data-geometry='table'] .steps {
+    padding-top: 16px;
+  }
+  [data-geometry='table'] .toast {
+    bottom: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] :before,
+[data-motion='reduced'] :after,
+[data-motion='reduced'] dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .app .glass {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .sheet,
+  .question,
+  .task-row[aria-current],
+  button[aria-pressed='true'],
+  .agent,
+  .tabs button[aria-current],
+  .primary-button,
+  .option,
+  .step-status {
+    border: 1px solid currentColor;
+  }
+  .art-sky {
+    display: none;
+  }
+  .meter .track i {
+    background: GrayText;
+  }
+  .meter .track i.finished {
+    background: Highlight;
+  }
+}
+
+.second .needs-inline b {
+  margin-top: 0;
+}
+.second .needs-inline small {
+  font-size: 13px;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  color: var(--secondary);
+  margin-bottom: 9px;
+}
+@media (min-width: 780px) and (max-width: 984px) {
+  [data-geometry='table'] .sheet:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-geometry='table'] .sheet .task-row {
+    grid-template-columns: 38px minmax(0, 1fr) auto 12px;
+    gap: 4px 5px;
+  }
+  [data-geometry='table'] .sheet .task-row .art {
+    width: 37px;
+    height: 37px;
+  }
+  [data-geometry='table'] .sheet .task-row .meter {
+    width: 83px;
+  }
+  [data-geometry='table'] .sheet .task-row .name {
+    gap: 5px;
+  }
+  [data-geometry='table'] .sheet .task-row .name strong {
+    font-size: 14px;
+  }
+  [data-geometry='table'] .sheet .task-row .parallel {
+    font-size: 10px;
+  }
+  [data-geometry='table'] .sheet .task-row .who {
+    font-size: 0;
+  }
+  [data-geometry='table'] .sheet .task-row .summary {
+    font-size: 12px;
+  }
+}
+
+.workers .who > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workers {
+  container-type: inline-size;
+}
+@container (max-width:106px) {
+  .app[data-geometry='wide'] .sheet .task-row .workers .faces {
+    --size: 26px;
+  }
+  .app .workers .faces .more {
+    font-size: 10px;
+  }
+}
+@container (max-width:87px) {
+  .app[data-geometry='wide'] .sheet .task-row .workers .faces:has(.more) {
+    --size: 21px;
+  }
+  .app[data-geometry='wide'] .sheet .task-row .workers .faces:has(.portrait:nth-child(3)) {
+    --size: 23px;
+  }
+}
+@container (max-width:69px) {
+  .app[data-geometry='wide'] .sheet .task-row .workers .faces:has(.portrait:nth-child(3)) {
+    --size: 19px;
+  }
+  .app:not([data-geometry='wide']) .sheet .task-row .workers .faces:has(.portrait:nth-child(4)) {
+    --size: 18px;
+  }
+}
+.expose,
+.fold-steps button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--tint);
+  font-weight: 560;
+  min-height: 40px;
+  border-radius: 20px;
+}
+.expose {
+  margin: 11px auto 0;
+  padding: 0 18px;
+  font-size: 13px;
+}
+.questions .expose {
+  margin-top: 0;
+}
+.expose svg,
+.fold-steps button > svg {
+  height: 16px;
+  width: 16px;
+}
+:is(.expose, .fold-steps button)[aria-expanded='true'] > svg {
+  rotate: 180deg;
+}
+.expose:hover {
+  background: var(--soft);
+}
+.fold-steps button {
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  padding-block: 7px;
+}
+.fold-steps button > svg {
+  margin-left: auto;
+}
+.fold-steps:not(:last-child) {
+  padding-bottom: 13px;
+}
+.fold-steps button:hover > svg {
+  color: var(--ink);
+}
+.contributors .who > span,
+.step-line .who > span {
+  min-width: 0;
+}
+
+.app .filter {
+  margin-right: -3px;
+}
+.goal-toggle {
+  font-size: 13px;
+  color: var(--tint);
+  font-weight: 590;
+  padding: 3px 5px;
+  border-radius: 8px;
+}
+.goal-toggle:hover {
+  background: var(--soft);
+}
+.entry > span,
+.goal,
+.outcome p {
+  white-space: pre-line;
+}
+
+:is([data-geometry='phone'], [data-geometry='book']) .dock:before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  bottom: calc(-1 * var(--dock-bottom));
+  left: 0;
+  width: 100%;
+  height: calc(100% + var(--dock-bottom) + 7px);
+  background: linear-gradient(transparent, var(--page) 93%);
+  z-index: -1;
+}
+.meter.waiting .bar {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--muted) 58%, var(--surface)) 0% var(--pc),
+    var(--track) var(--pc) 100%
+  );
+}
+.meter.done .bar {
+  background: var(--green);
+}
