@@ -6,7 +6,7 @@
 
 ## 上手体验
 
-打开 [离线合集](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Design.zip) 中的 **Luma-Layouts.html**。宽屏可点「三端对比」，手机可以选择「本机宽度」。在任意设备打开一个组件，修改尺寸、状态或外观，其他画面会随之更新。
+[在线体验多端布局](https://stevelaitvt.github.io/ui-design/layouts/)，或打开 [离线合集](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Design.zip) 中的 **Luma-Layouts.html**。宽屏可点「三端对比」，手机可以选择「本机宽度」。在任意设备打开一个组件，修改尺寸、状态或外观，其他画面会随之更新。
 
 | 设备 | 尺寸预设 | 布局变化 |
 | --- | ---: | --- |

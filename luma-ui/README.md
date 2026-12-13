@@ -4,6 +4,8 @@
 
 ## 开始体验
 
+[在线打开组件库](https://stevelaitvt.github.io/ui-design/ui/) · [下载完整组件包](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-UI.zip) · [13 页设计手册](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-UI.pdf) · [可编辑设计资源](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/luma-design-kit.zip)
+
 - 直接用现代浏览器打开交付包中的 **Luma-UI.html**。图片、字体、演示音乐和下载资源已内嵌，无需启动开发服务器。
 - 在「组件库」里点击卡片标题调整属性，支持查看代码、比较单一维度的全部选项、下载 TSX 和分享带配置的地址。按 Ctrl / Cmd + K 或斜杠键可搜索，Esc 逐层关闭弹层。
 - 在组件详情里打开「设计稿」，按状态、尺寸等条件选择精选变体。可切换明暗、保留或移除示例底图、复制 SVG 源码、下载单件图形。单独的设计稿使用预制文字和图层，随主题配色更新。交互示例中可调的属性更多。

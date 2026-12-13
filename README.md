@@ -9,34 +9,35 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Design.zip"><strong>下载离线合集</strong></a> ·
+  <a href="https://stevelaitvt.github.io/ui-design/"><strong>在线体验</strong></a> ·
+  <a href="https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Design.zip">下载离线合集</a> ·
   <a href="https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-UI.pdf">设计手册</a> ·
   <a href="https://github.com/SteveLaiTVT/ui-design/releases/latest">全部资源</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
-[![Luma UI 组件库中的玻璃播放器、表单和图片卡片](docs/images/ui.webp)](luma-ui/)
+[![Luma UI 组件库中的玻璃播放器、表单和图片卡片](docs/images/ui.webp)](https://stevelaitvt.github.io/ui-design/ui/)
 
-| 项目 | 可以试什么 | 文档与源码 |
+| 在线体验 | 可以试什么 | 文档与源码 |
 | --- | --- | --- |
-| **Luma UI** | 从照片提取主题色，调整玻璃材质，切换明暗主题，导出 React 示例与可编辑设计稿 | [组件库](luma-ui/) |
-| **Luma Layouts** | 改一次组件属性，同时查看手机单列、折叠屏分区和平板侧栏的变化 | [多端布局](luma-layouts/) |
-| **Luma Todo** | 记录个人待办，查看多个助手的任务和步骤，在需要本人决定时回复。含商务版和经典版 | [清单与 MCP](luma-todo/) |
+| **[Luma UI](https://stevelaitvt.github.io/ui-design/ui/)** | 从照片提取主题色，调整玻璃材质，切换明暗主题，导出 React 示例与可编辑设计稿 | [组件库](luma-ui/) |
+| **[Luma Layouts](https://stevelaitvt.github.io/ui-design/layouts/)** | 改一次组件属性，同时查看手机单列、折叠屏分区和平板侧栏的变化 | [多端布局](luma-layouts/) |
+| **[Luma Todo](https://stevelaitvt.github.io/ui-design/todo/)** | 记录个人待办，查看多个助手的任务和步骤，在需要本人决定时回复。含商务版和[经典版](https://stevelaitvt.github.io/ui-design/classic/) | [清单与 MCP](luma-todo/) |
 
 <table>
 <tr>
-<td width="50%"><a href="luma-layouts/"><img src="docs/images/layouts.webp" alt="三种设备并排显示同一个界面"></a></td>
-<td width="50%"><a href="luma-todo/"><img src="docs/images/todo.webp" alt="商务版的待确认事项、助手与任务列表"></a></td>
+<td width="50%"><a href="https://stevelaitvt.github.io/ui-design/layouts/"><img src="docs/images/layouts.webp" alt="三种设备并排显示同一个界面"></a></td>
+<td width="50%"><a href="https://stevelaitvt.github.io/ui-design/todo/"><img src="docs/images/todo.webp" alt="商务版的待确认事项、助手与任务列表"></a></td>
 </tr>
 <tr>
-<td align="center"><a href="luma-layouts/"><strong>Luma Layouts</strong></a> · 18 种尺寸预设</td>
-<td align="center"><a href="luma-todo/"><strong>Luma Todo</strong></a> · 个人与多助手协作</td>
+<td align="center"><a href="https://stevelaitvt.github.io/ui-design/layouts/"><strong>Luma Layouts</strong></a> · 18 种尺寸预设</td>
+<td align="center"><a href="https://stevelaitvt.github.io/ui-design/todo/"><strong>Luma Todo</strong></a> · 个人与多助手协作</td>
 </tr>
 </table>
 
 ## 直接使用
 
-下载 [Luma-Design.zip](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Design.zip)，完整解压后用浏览器打开 **index.html**。三个项目都可离线体验，Todo 的两种外观分别提供独立页面。无需登录，不用安装开发工具。联网时可按需下载以下资源。
+[在线打开合集](https://stevelaitvt.github.io/ui-design/)，或下载 [Luma-Design.zip](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Design.zip)，完整解压后用浏览器打开 **index.html**。三个项目都可离线体验，Todo 的两种外观分别提供独立页面。无需登录，不用安装开发工具。联网时可按需下载以下资源。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -53,7 +54,7 @@
 使用 Node.js 24 LTS 和 npm 10 或更新版本。在仓库根目录运行以下命令。
 
 ~~~sh
-git clone https://github.com/SteveLaiTVT/ui-design.git
+git clone --single-branch https://github.com/SteveLaiTVT/ui-design.git
 cd ui-design
 npm ci
 npm run build

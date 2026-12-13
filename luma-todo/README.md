@@ -6,6 +6,8 @@
 
 ## 先看界面
 
+在线体验 [商务版](https://stevelaitvt.github.io/ui-design/todo/) · [经典版](https://stevelaitvt.github.io/ui-design/classic/) · [三端对比](https://stevelaitvt.github.io/ui-design/todo/?preview=all)
+
 下载 [商务版](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Todo.zip) 或 [经典版](https://github.com/SteveLaiTVT/ui-design/releases/latest/download/Luma-Todo-Classic.zip)，分别解压，直接打开其中的 **Luma-Todo.html**。演示数据均为虚构，选择车次、回复助手等操作只更改示例，不会产生真实预订或发送消息。
 
 - **商务版**支持添加和编辑任务、拆分步骤、交接、确认与撤回。按 `N` 添加，按 `/` 搜索，按 `Esc` 关闭面板。在「示例空间」切换到「个人清单」可从空白开始。
