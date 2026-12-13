@@ -11,8 +11,11 @@ async function run(w, h) {
     await ready(p)
   }
   const add = async () => {
-    if (w > 1000) await p.keyboard.press('n')
-    else await click(p, '添加任务')
+    if (w > 1000) await p.keyboard.press('Shift+n')
+    else {
+      await click(p, '文字添加任务')
+      await click(p, '手动填写')
+    }
     await title().waitFor()
     await ready(p)
   }

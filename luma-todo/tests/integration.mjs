@@ -275,7 +275,8 @@ try {
     await delay(ui, 160)
   }
   const request = async (title, owner, desc) => {
-    await click(ui, '添加任务')
+    await click(ui, '文字添加任务')
+    await click(ui, '手动填写')
     const input = ui.getByLabel('任务名称')
     await input.fill(title)
     assert.equal(await ui.getByLabel('由谁处理').inputValue(), '')
@@ -390,6 +391,28 @@ try {
   await say('删除任务')
   await say('确认删除')
   assert.ok(!(await view()).board.tasks.some((t) => t.id === self))
+  await click(ui, '文字添加任务')
+  const briefText = '帮我准备一份新能源汽车行业分析报告，先别发送'
+  await ui.getByLabel('想做的事').fill(briefText)
+  await say('记下来')
+  await ui.locator('.capture-receipt').waitFor()
+  const created = (await view()).board.tasks.find((t) => t.goal === briefText)
+  assert.equal(created.steps.length, 3)
+  assert.equal(created.facts[0].text, '先不发送')
+  assert.equal(await queued(c, 'mo', created.id), undefined)
+  assert.equal(await queued(a, 'lan', created.id), undefined)
+  await say('交给墨墨')
+  await openDialog().waitFor({ state: 'hidden' })
+  const assignedPlan = await queued(c, 'mo', created.id)
+  assert.equal(assignedPlan.goal, briefText)
+  assert.deepEqual(assignedPlan.facts, created.facts)
+  assert.equal(assignedPlan.next, 'start')
+  assert.equal(assignedPlan.step, 's1')
+  assert.equal(await queued(a, 'lan', created.id), undefined)
+  const byAgent = (await c.call('task_get', { task: created.id })).task
+  assert.deepEqual(byAgent.facts, created.facts)
+  assert.equal(byAgent.steps[1].ready, false)
+  assert.equal(byAgent.steps[0].owner, 'mo')
   assert.ok(boardPage.issues.length <= 1 && boardPage.issues.every((x) => x.includes('409 (Conflict)')))
   await ui.close()
   console.log(

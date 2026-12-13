@@ -27,7 +27,8 @@ try {
   await a.locator('.question').waitFor()
   await Promise.all(
     pages.map(async (p, i) => {
-      await click(p, '添加任务')
+      await click(p, '文字添加任务')
+      await click(p, '手动填写')
       await p.getByLabel('任务名称').fill('同步验证' + i)
     }),
   )
@@ -81,7 +82,8 @@ try {
     return r.abort()
   })
   await offline.goto(href)
-  await click(offline, '添加任务')
+  await click(offline, '文字添加任务')
+  await click(offline, '手动填写')
   await offline.getByLabel('任务名称').fill('离线文件验证')
   await click(offline, '切换到个人清单')
   await offline.getByLabel('任务名称').press('Enter')
@@ -115,7 +117,8 @@ try {
   })
   await p.reload()
   await p.locator('.question').waitFor()
-  await click(p, '添加任务')
+  await click(p, '文字添加任务')
+  await click(p, '手动填写')
   await p.getByLabel('任务名称').fill('本次打开有效')
   await click(p, '添加步骤')
   for (let i = 1; i <= 6; i++) {

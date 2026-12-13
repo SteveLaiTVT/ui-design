@@ -5,9 +5,20 @@ import { serve } from './preview.mjs'
 const suites = {
   ui: ['browser', 'offline', 'artwork', 'content', 'gestures', 'inspectors', 'a11y'],
   layouts: ['actions', 'components', 'variants', 'devices', 'overlays', 'sizing', 'width', 'access'],
-  todo: ['actions', 'flows', 'folds', 'preview', 'bounds', 'synchrony', 'stretch', 'a11y', 'offline'],
+  todo: [
+    'capture',
+    'actions',
+    'flows',
+    'folds',
+    'preview',
+    'bounds',
+    'synchrony',
+    'stretch',
+    'a11y',
+    'offline',
+  ],
 }
-const smoke = { ui: ['offline'], layouts: ['actions'], todo: ['flows', 'offline'] }
+const smoke = { ui: ['offline'], layouts: ['actions'], todo: ['capture', 'flows', 'offline'] }
 const [selection, ...files] = process.argv.slice(2)
 if (selection && !Object.hasOwn(suites, selection) && selection !== '--full')
   throw new Error('Use ui, layouts, todo or --full')
