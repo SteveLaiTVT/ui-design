@@ -165,3 +165,15 @@ test('只采纳应用助手允许的字段，阻止异常输出和隐式执行',
     delete globalThis.window
   }
 })
+test('口述改价、改时间和选购偏好会随输入修正', () => {
+  const line = '下周五去上海出差，从杭州坐高铁，每晚不超过 800 元，不对，改成 600 元，先别订。'
+  assert.equal(fact(task(line), 'budget'), '≤ ¥600 / 晚')
+  assert.ok(transcriptParts(line).some((c) => c.superseded && c.text.includes('800')))
+  assert.equal(fact(task('明天下午三点和王总开会，不对，改到下午四点'), 'time'), '明天下午四点')
+  const shopping = task('帮我给爸妈挑三款手机，预算不超过两千元，最重要的是屏幕要大、续航要好，先别买。')
+  assert.equal(shopping.title, '给爸妈挑选三款手机')
+  assert.equal(fact(shopping, 'budget'), '≤ ¥2000')
+  assert.ok(shopping.facts.some((f) => f.text === '先不购买'))
+  assert.ok(shopping.facts.some((f) => f.text.includes('屏幕要大、续航要好')))
+  assert.deepEqual(shopping.steps, ['筛选预算内的选项', '对比屏幕尺寸、续航表现'])
+})

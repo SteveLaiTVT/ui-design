@@ -7,10 +7,13 @@ export type TaskOutline = {
   question?: string
   suggestedOwner?: string
 }
+export type FollowUp = { previous: TaskOutline; question?: string; reply: string; utterances: string[] }
 export type TaskAgent = {
+  preview?: TaskAgent['organize']
   organize: (input: {
     text: string
     people: { id: string; name: string; role: string }[]
+    followUp?: FollowUp
     locale: string
     signal: AbortSignal
   }) => Promise<TaskOutline>
@@ -170,27 +173,58 @@ function normalizeInput(text: string) {
   return cleanup(simplify(text.replace(/[\t ]+/g, ' ')))
 }
 const restrictedAction =
-  /(?:先不要|先不|先别|不要|暂不|不能|别)(?:自动|直接|马上|帮我)?(发给|发出|发送|提交|联系|通知|付款|支付|转账|下单|发布|分享|邀请|执行)/u
+  /(?:先不要|先不|先别|不要|暂不|不能|别)(?:自动|直接|马上|帮我)?(发给|发出|发送|发邀请|提交|联系|通知|付款|支付|转账|下单|发布|分享|邀请|执行|购买|买)/u
+const importantPhrase =
+  /(?:会场|公司|地铁站|机场|高铁站|客户公司|展馆|场馆|西湖)(?:附近|周边|旁边)|(?:产品|项目|方案|设计|需求)?(?:评审会|周会|复盘会|讨论会)|(?:按)(?:项目|日期|客户|类型|用途)(?:分类|整理)?|(?:高铁|航班|机票|火车票)|(?:重点看|重点是|最看重|特别在意|更在意|最好|只要|只需|务必|必须|一定要|最重要的是)[^，。！？；,;\n]{1,16}/u
+const revisedMoney =
+  /(?:改成|换成|改到|改为|还是)\s*[零一二两三四五六七八九十百千万0-9]+(?:\.\d+)?\s*(?:元|块|以内)/u
 const highlightPattern = new RegExp(
-  [datePart, moneyPart, restrictedAction, restrictWord].map((r) => r.source).join('|'),
+  [datePart, moneyPart, revisedMoney, restrictedAction, restrictWord, importantPhrase]
+    .map((r) => r.source)
+    .join('|'),
   'gu',
 )
 export function transcriptParts(raw: string) {
-  const chunks: { text: string; highlight: boolean }[] = []
+  const chunks: { text: string; highlight: boolean; superseded?: boolean }[] = []
   let offset = 0
-  for (const match of simplify(raw.slice(0, maxInput)).matchAll(highlightPattern)) {
+  const spoken = simplify(raw.slice(0, maxInput))
+  const places = travelWord.test(spoken) ? Object.values(routeOf(spoken)).filter(Boolean) : []
+  const markers = places.length
+    ? new RegExp(highlightPattern.source + '|' + places.join('|'), 'gu')
+    : highlightPattern
+  for (const match of spoken.matchAll(markers)) {
     if (match.index > offset) chunks.push({ text: raw.slice(offset, match.index), highlight: false })
     offset = match.index + match[0].trimEnd().length
-    chunks.push({ text: raw.slice(match.index, offset), highlight: true })
+    const value = raw.slice(match.index, offset)
+    const next = spoken.slice(offset).replace(/^[，,。 ]+(?:不对[，, ]*)?/u, '')
+    const obsolete =
+      (!!budgetOf(match[0]) && next.match(revisedMoney)?.index === 0) ||
+      (datePart.test(match[0]) &&
+        /^(?:改到|换到|改成|改为|推到|挪到)\s*/.test(next) &&
+        next.replace(/^(?:改到|换到|改成|改为|推到|挪到)\s*/, '').match(datePart)?.index === 0)
+    chunks.push({ text: value, highlight: !obsolete, superseded: obsolete })
   }
   if (offset < raw.length) chunks.push({ text: raw.slice(offset), highlight: false })
   return chunks
 }
 function timing(text: string) {
-  const date = (
-    text.match(/(?:改到|改成|换成|换到|改为|改在|推到)\s*(.+)/u)?.[1].match(datePart)?.[0] ||
-    text.match(datePart)?.[0]
-  )?.trim()
+  const initial = text.match(datePart)?.[0].trim()
+  const correction = [
+    ...text.matchAll(/(?:改到|改成|换成|换到|改为|改在|推到|不对|还是|挪到|改一下时间)[，, ]*/gu),
+  ]
+    .map((m) => text.slice(m.index + m[0].length).match(datePart))
+    .filter((m) => m?.index === 0)
+    .at(-1)?.[0]
+    .trim()
+  const day = initial?.match(
+    /^(?:今天|明天|后天|(?:下下|上|下|本|这)?(?:周|星期)[一二三四五六日天])/u,
+  )?.[0]
+  const date =
+    correction &&
+    day &&
+    /^(?:早上|中午|上午|下午|晚上|傍晚|[一二两三四五六七八九十0-9]+点)/.test(correction)
+      ? day + correction
+      : correction || initial
   if (!date) return
   const range = text.match(
     /(?:早上|上午|中午|下午|晚上|傍晚)(?:[一二两三四五六七八九十\d]{1,3}点(?:半|\d{1,2}分?)?前?)?(?:到达?|出发|返回|离开)(?=[，。；,;\s]|$)/u,
@@ -199,7 +233,10 @@ function timing(text: string) {
   return date
 }
 export function organize(raw: string, people: Person[] = []): TaskOutline {
-  const text = normalizeInput(raw)
+  const text = normalizeInput(raw).replace(
+    /(每晚|预算|价格|房费|不超过)([^，,。；;]{0,16}?)([零一二三四五六七八九十百千万0-9]+)\s*(元|块)?[，,。 ]+(?:不对[，, ]*)?(?:改成|换成|改到|改为|还是)\s*([零一二三四五六七八九十百千万0-9]+)(?=元|块|以内|[，。\s]|$)/gu,
+    '$1$2$5',
+  )
   const when = timing(text)
   const money = budgetOf(text)
   const facts: Fact[] = []
@@ -247,7 +284,8 @@ export function organize(raw: string, people: Person[] = []): TaskOutline {
     const noBook = restrictWord.test(text)
     const work = /出差|差旅/.test(text)
     const trip = work || /旅行|旅游|行程|游玩/.test(text) || (ride && stay)
-    if (trip) title = place + (work ? '出差安排' : '行程规划')
+    const family = text.match(/(?:给|带|陪)(父母|爸爸妈妈|爸妈|家人|孩子|小朋友|妈妈|爸爸)/u)?.[1]
+    if (trip) title = (family || '') + place + (work ? '出差安排' : '行程规划')
     else if (ride)
       title =
         (!noBook && /订|买|预定/.test(text) ? '预订' : '查询') +
@@ -339,10 +377,47 @@ export function organize(raw: string, people: Person[] = []): TaskOutline {
       steps = ['梳理要点和素材', '安排页面结构', '制作并检查演示稿']
     }
   }
+  const focus = text.match(
+    /(?:最重要的是|最看重|特别在意|更在意|重点看|重点是|优先考虑)([^，。！？；,;\n]{1,24})/u,
+  )?.[1]
+  if (!travel && !cost && /(?:对比|比较|挑选|挑|推荐|选购)/.test(text) && !meeting) {
+    const object = text.match(/(?:对比|比较|挑选|挑|推荐|选购)([^，。！？；,;\n]{2,23})/u)?.[1]
+    if (object && !/报告|调研|分析/.test(object)) {
+      const person = text.match(/(?:给|帮|为)(爸妈|父母|妈妈|爸爸|家人|老人|孩子|小朋友|同事|朋友)/u)?.[1]
+      title = (person ? '给' + person : '') + (/对比|比较/.test(text) ? '对比' : '挑选') + object
+      role = /调研|分析|资料|研究/
+      if (focus || money)
+        steps = [
+          money ? '筛选预算内的选项' : '整理符合要求的选项',
+          focus ? '对比' + focus.replace(/要大/g, '尺寸').replace(/要好/g, '表现') : '比较价格和主要差异',
+        ]
+    }
+  }
   if (money) facts.push({ kind: 'budget', text: money })
   const restraint = text.match(restrictedAction)?.[1]
-  if (restraint && !facts.some((f) => f.kind === 'note' && f.text === '先不预订'))
-    facts.push({ kind: 'note', text: '先不' + (/发给|发出/.test(restraint) ? '发送' : restraint) })
+  if (
+    restraint &&
+    !(
+      /买|购买|下单|付款|支付/.test(restraint) &&
+      facts.some((f) => f.kind === 'note' && f.text === '先不预订')
+    )
+  )
+    facts.push({
+      kind: 'note',
+      text: '先不' + (/发给|发出/.test(restraint) ? '发送' : restraint === '买' ? '购买' : restraint),
+    })
+  for (const match of text.matchAll(
+    /(?:重点看|重点是|最看重|特别在意|更在意|最好|只要|只需|务必|必须|一定要|最重要的是|不要|别忘了|别太|尽量|优先|不能)[^，。！？；,;\n]{1,26}/gu,
+  )) {
+    const value = match[0].trim()
+    if (
+      facts.length < 5 &&
+      !restrictedAction.test(value) &&
+      !restrictWord.test(value) &&
+      !facts.some((f) => f.text === value)
+    )
+      facts.push({ kind: 'note', text: value })
+  }
   const direct = parts.filter(
     (x) => x !== when && !/^(?:从|在|时间|下周|明天|还有|帮我|每晚|地点|尽量|预算|备注)/.test(x),
   )
@@ -465,6 +540,7 @@ export async function planTask(
   raw: string,
   people: Person[],
   signal: AbortSignal,
+  followUp?: FollowUp,
 ): Promise<{ outline: TaskOutline; fallback: boolean }> {
   if (signal.aborted) throw Error('已取消')
   const agent = window.lumaTaskAgent
@@ -481,6 +557,7 @@ export async function planTask(
     const answer = await Promise.race([
       agent.organize({
         text: raw,
+        ...(followUp ? { followUp: structuredClone(followUp) } : {}),
         people: people.map(({ id, name, role }) => ({ id, name, role })),
         locale: navigator.language,
         signal: guard.signal,

@@ -89,7 +89,7 @@ export function Editor({
           owner: owner || null,
           steps: steps.map((s) => s.trim()).filter(Boolean),
           ...(t && t.goal === (goal.trim() || title.trim())
-            ? { facts: t.facts, clarify: t.clarify }
+            ? { facts: t.facts, clarify: t.clarify, utterances: t.utterances }
             : {}),
         },
       })

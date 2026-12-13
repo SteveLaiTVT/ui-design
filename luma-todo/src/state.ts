@@ -50,6 +50,7 @@ export type Task = {
   checklist?: boolean
   clarify?: string
   facts?: TaskFact[]
+  utterances?: string[]
   submittedAt?: string
   accepted?: boolean
   at: string
@@ -494,6 +495,16 @@ function humanEdit(b: Board, op: string, v: Input, at: string) {
     const goal = v.goal ? word(v.goal, '任务说明', 480) : title
     const owner = v.owner === 'user' ? 'user' : v.owner === null ? null : member(b, v.owner).id
     const facts = taskFacts(v.facts)
+    let utterances: string[] | undefined
+    if (v.utterances !== undefined) {
+      requireThat(
+        Array.isArray(v.utterances) && v.utterances.length > 0 && v.utterances.length <= 240,
+        'INVALID',
+        '请检查录入内容',
+      )
+      utterances = v.utterances.map((x) => word(x, '原话', 480))
+      requireThat(utterances.join('').length <= 960, 'INVALID', '原话太长')
+    }
     const clarify = owner === 'user' && v.clarify ? word(v.clarify, '补充问题', 100) : undefined
     const plan = v.steps ?? []
     requireThat(Array.isArray(plan) && plan.length <= 30, 'INVALID', '最多添加 30 个步骤')
@@ -532,6 +543,7 @@ function humanEdit(b: Board, op: string, v: Input, at: string) {
         submittedAt: at,
         ...(clarify ? { clarify } : {}),
         ...(facts ? { facts } : {}),
+        ...(utterances ? { utterances } : {}),
         rev: 1,
         history: [
           {
@@ -546,6 +558,8 @@ function humanEdit(b: Board, op: string, v: Input, at: string) {
       prev.title = title
       prev.goal = goal
       prev.icon = typeOfTask(title)
+      if (utterances) prev.utterances = utterances
+      else delete prev.utterances
       if (facts) prev.facts = facts
       else delete prev.facts
       if (clarify) prev.clarify = clarify
