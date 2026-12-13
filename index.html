@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Luma 的三套开源界面。探索 React 组件与动态主题，对照手机、折叠屏和平板布局，体验个人与多助手协作的任务清单。"
+    />
+    <title>Luma Design · 开源界面合集</title>
+    <link rel="icon" href="images/mark.svg" />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+      <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+      </symbol>
+      <symbol id="code" viewBox="0 0 24 24">
+        <path d="m6.5 6.5-5 5.5 5 5.5M17.5 6.5l5 5.5-5 5.5M14.5 4l-5 16" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="grid" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="8" height="16" rx="2" />
+        <rect x="13" y="4" width="9" height="16" rx="2" />
+        <path d="M5 17h2" />
+      </symbol>
+      <symbol id="todo" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <path d="m7.5 12 3.2 3.2 5.8-6.4" />
+      </symbol>
+    </svg>
+    <header>
+      <h1><img src="images/mark.svg" width="40" height="40" alt="" />Luma Design</h1>
+      <nav aria-label="项目资源">
+        <a class="repo" href="https://github.com/SteveLaiTVT/ui-design" aria-label="GitHub 源码"
+          ><svg aria-hidden="true"><use href="#code" /></svg><span>GitHub</span></a
+        >
+        <a class="pill" href="downloads/Luma-Design.zip" download
+          ><svg aria-hidden="true"><use href="#down" /></svg>下载合集</a
+        >
+      </nav>
+    </header>
+    <main>
+      <article class="intro">
+        <div class="description">
+          <span class="label"
+            ><svg aria-hidden="true"><use href="#layers" /></svg>React 组件库</span
+          >
+          <h2><a href="ui/">Luma UI</a></h2>
+          <p>42 组组件，320 个设计变体。<br />从一张照片提取主题色，试试玻璃材质在不同背景下的表现。</p>
+          <span class="action"
+            >浏览组件<svg aria-hidden="true"><use href="#arrow" /></svg
+          ></span>
+        </div>
+        <div class="capture">
+          <img
+            src="images/ui.webp"
+            alt="组件总览里的播放器、图片卡片、输入框与底部导航"
+            width="2160"
+            height="1440"
+          />
+        </div>
+      </article>
+      <article class="layouts">
+        <div class="description">
+          <span class="label"
+            ><svg aria-hidden="true"><use href="#grid" /></svg>多端布局</span
+          >
+          <h2>
+            <a href="layouts/"
+              >Luma Layouts<svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </h2>
+          <p>在手机、折叠屏和平板上并排查看同一组组件。</p>
+        </div>
+        <div class="capture">
+          <img
+            src="images/layouts.webp"
+            alt="手机单列、折叠屏双栏、平板侧栏的联动预览"
+            width="2160"
+            height="1440"
+          />
+        </div>
+      </article>
+      <article class="todo">
+        <div class="description">
+          <span class="label"
+            ><svg aria-hidden="true"><use href="#todo" /></svg>协作清单</span
+          >
+          <h2>
+            <a href="todo/"
+              >Luma Todo<svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </h2>
+          <p>管理个人待办，查看助手进展，只在需要时做决定。</p>
+          <a class="classic" href="classic/"
+            >经典版<svg aria-hidden="true"><use href="#up" /></svg
+          ></a>
+        </div>
+        <div class="capture">
+          <img
+            src="images/todo.webp"
+            alt="待确认的出行选择和多个助手共同维护的任务列表"
+            width="2160"
+            height="1440"
+          />
+        </div>
+      </article>
+    </main>
+    <footer>
+      <span>Luma Design</span>
+      <nav aria-label="许可与声明">
+        <a href="downloads/LICENSE.txt">MIT 许可</a>
+        <a href="downloads/NOTICES.txt">第三方声明</a>
+      </nav>
+    </footer>
+  </body>
+</html>
