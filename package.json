@@ -25,7 +25,7 @@
     "dev:ui": "npm run dev -w luma-ui",
     "start:todo": "node luma-todo/release/luma.mjs",
     "typecheck": "npm run typecheck --workspaces",
-    "test": "npm test -w luma-ui && node scripts/check.mjs",
+    "test": "npm test -w luma-ui && npm test -w luma-todo && node scripts/check.mjs",
     "test:browser": "node scripts/browser.mjs",
     "test:mcp": "npm run test:mcp -w luma-todo",
     "book": "npm run build:book -w luma-ui",

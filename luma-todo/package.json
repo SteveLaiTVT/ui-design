@@ -25,6 +25,7 @@
     "build": "npm run typecheck && node build/client.mjs && node build/node.mjs && node build/pack.mjs",
     "typecheck": "tsc --noEmit && tsc -p classic/tsconfig.json",
     "start": "node release/luma.mjs",
+    "test": "node --test tests/intake.test.mjs",
     "test:mcp": "node tests/parallel.mjs && node tests/integration.mjs"
   }
 }

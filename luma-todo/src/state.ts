@@ -36,6 +36,7 @@ export type Step = {
   link?: string
   at: string
 }
+export type TaskFact = { kind: 'time' | 'route' | 'budget' | 'note'; text: string }
 export type History = { by: string; text: string; step?: string; at: string }
 export type Task = {
   id: string
@@ -47,6 +48,8 @@ export type Task = {
   history: History[]
   updates?: { text: string; at: string }[]
   checklist?: boolean
+  clarify?: string
+  facts?: TaskFact[]
   submittedAt?: string
   accepted?: boolean
   at: string
@@ -88,6 +91,7 @@ export function primary(t: Task) {
 export function progressLine(t: Task) {
   const s = primary(t)
   if (s.question) return s.question.title
+  if (t.clarify && status(t) !== 'done') return '待补充 · ' + t.clarify
   if (s.state === 'queued' && s.owner === 'user')
     return t.checklist ? '接下来 · ' + s.title : t.goal !== t.title ? t.goal : '自己处理'
   if (s.state === 'queued' && t.by === 'user' && !t.checklist && !s.answers.length)
@@ -106,6 +110,7 @@ export function brief(t: Task) {
     done: completeCount(t),
     total: t.steps.length,
     current: progressLine(t),
+    ...(t.facts?.length ? { facts: t.facts } : {}),
     focus: s.id,
     agents: collaborators(t),
     rev: t.rev,
@@ -463,6 +468,20 @@ function typeOfTask(title: string): Category {
   if (/计划|文档|合同|资料|整理/.test(title)) return 'document'
   return 'general'
 }
+function taskFacts(values: unknown): TaskFact[] | undefined {
+  if (values === undefined) return
+  requireThat(Array.isArray(values) && values.length <= 5, 'INVALID', '最多添加 5 条任务要点')
+  return values.map((value) => {
+    const item = dictionary(value)
+    const kind = item.kind
+    requireThat(
+      kind === 'time' || kind === 'route' || kind === 'note' || kind === 'budget',
+      'INVALID',
+      '要点类型无效',
+    )
+    return { kind, text: word(item.text, '任务要点', 48) }
+  })
+}
 function humanEdit(b: Board, op: string, v: Input, at: string) {
   if (op === 'task_request' || op === 'task_change') {
     const id = key(v.task)
@@ -474,6 +493,8 @@ function humanEdit(b: Board, op: string, v: Input, at: string) {
     const title = word(v.title, '任务名称', 88)
     const goal = v.goal ? word(v.goal, '任务说明', 480) : title
     const owner = v.owner === 'user' ? 'user' : v.owner === null ? null : member(b, v.owner).id
+    const facts = taskFacts(v.facts)
+    const clarify = owner === 'user' && v.clarify ? word(v.clarify, '补充问题', 100) : undefined
     const plan = v.steps ?? []
     requireThat(Array.isArray(plan) && plan.length <= 30, 'INVALID', '最多添加 30 个步骤')
     const titles = plan.length ? plan.map((x) => word(x, '步骤', 96)) : [title]
@@ -509,6 +530,8 @@ function humanEdit(b: Board, op: string, v: Input, at: string) {
         icon: typeOfTask(title),
         at,
         submittedAt: at,
+        ...(clarify ? { clarify } : {}),
+        ...(facts ? { facts } : {}),
         rev: 1,
         history: [
           {
@@ -523,6 +546,10 @@ function humanEdit(b: Board, op: string, v: Input, at: string) {
       prev.title = title
       prev.goal = goal
       prev.icon = typeOfTask(title)
+      if (facts) prev.facts = facts
+      else delete prev.facts
+      if (clarify) prev.clarify = clarify
+      else delete prev.clarify
       if (!progressed) {
         prev.steps = steps
         prev.checklist = !!plan.length

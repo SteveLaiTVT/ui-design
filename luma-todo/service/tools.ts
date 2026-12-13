@@ -319,6 +319,7 @@ function queue(b: Board, id: string) {
         latestInstruction: t.updates?.at(-1)?.text,
         requestedBy: t.by,
         goal: t.goal,
+        ...(t.facts?.length ? { facts: t.facts } : {}),
       })),
   )
   const priority = (s: (typeof steps)[number]) =>
