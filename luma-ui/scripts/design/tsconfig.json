@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["render.tsx", "model.ts", "vector.ts", "variants.ts", "recipes.ts", "sheets.ts"]
+}

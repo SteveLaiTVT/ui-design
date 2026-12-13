@@ -1,0 +1,148 @@
+#artboard {
+  padding: 44px;
+}
+#artboard > .lu-theme {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  align-items: center;
+}
+.export-root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: max-content;
+  height: max-content;
+  max-width: 476px;
+}
+.export-root[data-photo='true'] {
+  padding: 22px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.export-root[data-label='TopBar'][data-photo='true'] {
+  padding: 20px 0;
+}
+.export-root[data-label='Button'][data-photo='true'] {
+  padding: 9px;
+  background-position: 50% 70%;
+  border-radius: 28px;
+}
+.design-cell {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+.design-cell > .lu-field,
+.design-cell > .lu-tabbar,
+.design-cell > .lu-progress[data-variant='line'],
+.design-cell > .lu-tabs,
+.design-cell > .lu-radios,
+.design-cell > .sample-stack,
+.design-cell > .lu-alert {
+  width: 100%;
+}
+.design-cell[data-focus='true'] .lu-field-box {
+  box-shadow:
+    inset 0 0 0 1.6px var(--lu-primary),
+    0 0 0 3.5px var(--lu-primary-soft);
+}
+.design-cell .export-dialog.lu-dialog {
+  position: relative;
+  inset: auto;
+  translate: none;
+  transform: none;
+  max-height: none;
+}
+.design-cell .export-dialog.lu-dialog[data-variant='side'] {
+  min-height: 365px;
+}
+.design-cell .lu-menu {
+  width: 100%;
+}
+.design-cell .lu-menu-item > svg {
+  flex: none;
+}
+.design-cell .lu-skeleton {
+  height: 20px;
+}
+.design-cell .lu-skeleton[data-variant='block'] {
+  height: 112px;
+}
+.design-cell .lu-skeleton[data-variant='circle'] {
+  height: 74px;
+}
+.export-tip {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.export-tip[data-side='top'] {
+  flex-direction: column;
+}
+.export-tip[data-side='bottom'] {
+  flex-direction: column-reverse;
+}
+.export-tip[data-side='right'] {
+  flex-direction: row-reverse;
+}
+.export-tip .lu-tooltip {
+  position: relative;
+}
+#artboard *,
+#artboard *::before,
+#artboard *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+#artboard > .lu-theme.layout-screens {
+  display: block;
+  padding: 0;
+}
+.layout-screens .demo-phone-container {
+  width: 375px;
+}
+.layout-screens .device {
+  --photo: 400px;
+  --height: 812px;
+  --inset: 22px;
+  height: 812px;
+  width: 375px;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+.layout-screens .device-status {
+  top: 4px;
+}
+.layout-screens .mobile-title {
+  inset-block-start: 51px;
+}
+.layout-screens .trip-copy,
+.layout-screens .product-copy {
+  gap: 18px;
+}
+.layout-screens .product-copy {
+  gap: 14px;
+}
+.layout-screens .trip-bottom,
+.layout-screens .buy-buttons {
+  padding-top: 20px;
+  padding-bottom: 38px;
+}
+.layout-screens .music-content {
+  padding: 54px 24px 42px;
+}
+.layout-screens .music-content .lu-player[data-variant='immersive'] .lu-player-cover {
+  width: 298px;
+}
+.layout-screens .music-content .lu-player[data-variant='immersive'] .lu-player-track {
+  row-gap: 36px;
+}

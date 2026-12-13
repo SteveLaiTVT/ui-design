@@ -1,0 +1,131 @@
+.lu-theme[data-motion='reduced'] *,
+.lu-theme[data-motion='reduced'] *::before,
+.lu-theme[data-motion='reduced'] *::after,
+.lu-theme[data-motion='reduced'] {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+.lu-theme[data-transparency='reduced'] :is(.lu-surface, .lu-btn)[data-material],
+.lu-theme[data-transparency='reduced'].lu-surface,
+.lu-theme[data-transparency='reduced'] .lu-btn[data-variant='liquid'] {
+  --glass-strength: 100% !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.lu-theme[data-transparency='reduced'] .lu-btn[data-variant='liquid'] {
+  background: #22242e;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.lu-theme, [class^='lu-'], [class*=' lu-']),
+  :is(.lu-theme, [class^='lu-'], [class*=' lu-']) *,
+  :is(.lu-theme, [class^='lu-'], [class*=' lu-']) *::after,
+  :is(.lu-theme, [class^='lu-'], [class*=' lu-']) *::before {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .lu-surface,
+  .lu-btn[data-variant='liquid'] {
+    --glass-strength: 100% !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .lu-btn[data-variant='liquid'] {
+    background: #22242e;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lu-btn[data-variant='liquid'] {
+    background: #22242e;
+  }
+}
+@media (forced-colors: active) {
+  .lu-btn,
+  .lu-chip,
+  .lu-field-box,
+  .lu-checkmark,
+  .lu-switch-track,
+  .lu-progress-line,
+  .lu-slider-track,
+  .lu-pin > span,
+  .lu-dialog,
+  .lu-segment,
+  .lu-menu {
+    border: 1px solid ButtonText;
+  }
+  .lu-switch-track > span,
+  .lu-slider-thumb,
+  .lu-slider-track > span,
+  .lu-progress-line > span,
+  .lu-indicator {
+    background: Highlight !important;
+    forced-color-adjust: none;
+  }
+  .lu-indicator {
+    outline: 1px solid Highlight;
+    background: transparent !important;
+  }
+  .lu-choice input:not(:checked) + .lu-checkmark:not(:is([data-mixed])) svg {
+    visibility: hidden;
+  }
+  .lu-rating label[data-active='true'] svg {
+    fill: Highlight;
+  }
+  .lu-rating label:not([data-active='true']) svg {
+    fill: transparent;
+  }
+}
+
+.lu-theme[data-motion='reduced']:is(.lu-dialog, .lu-overlay, .lu-menu, .lu-popover, .lu-tooltip),
+.lu-theme[data-motion='reduced'] .lu-toast {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lu-dialog,
+  .lu-overlay,
+  .lu-menu,
+  .lu-popover,
+  .lu-tooltip,
+  .lu-toast {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (pointer: coarse) {
+  .lu-menu-item {
+    min-height: 44px;
+  }
+  .lu-stepper button,
+  .lu-alert-close,
+  .lu-toast-close {
+    position: relative;
+  }
+  .lu-btn::after,
+  .lu-switch::after,
+  .lu-choice::after,
+  .lu-stepper button::after,
+  .lu-player button::after,
+  .lu-alert-close::after,
+  .lu-toast-close::after,
+  .lu-rating label::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: max(100%, 36px);
+    height: max(100%, 40px);
+  }
+  .lu-rating label {
+    position: relative;
+  }
+  .lu-rating label::after {
+    width: 100%;
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+**/.work
+**/.check
+**/.checks
+**/dist
+**/site-dist
+**/output
+**/release
+**/public/downloads
+**/package-lock.json
+**/defaults.generated.css
+**/fixtures.generated.json

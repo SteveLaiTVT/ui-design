@@ -1,0 +1,294 @@
+.lu-control-panel {
+  --control-pad: 0px;
+  --control-gap: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--control-gap);
+  width: 100%;
+}
+.lu-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 29px;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: var(--control-pad);
+}
+.lu-control-icon {
+  display: grid;
+  place-items: center;
+  color: var(--lu-ink);
+}
+.lu-control-icon > svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2;
+}
+.lu-control > .lu-switch {
+  margin-inline-start: auto;
+}
+.lu-control > .lu-slider {
+  margin: 0 2px;
+}
+.lu-control[data-divider='true'] {
+  margin-top: 4px;
+}
+.lu-control[data-divider='true']::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--control-gap) * -0.5 - 2px);
+  height: 1px;
+  background: var(--lu-line);
+  width: 100%;
+  inset-inline-start: 0;
+}
+.lu-control-panel[data-variant='soft'] .lu-control-icon {
+  width: 33px;
+  height: 33px;
+  color: var(--lu-primary-ink);
+  background: var(--lu-primary-soft);
+  border-radius: 10px;
+}
+.lu-control-panel[data-variant='soft'] .lu-control-icon > svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.15;
+}
+.lu-control-panel[data-variant='cards'] {
+  --control-pad: 12px 14px;
+  --control-gap: 9px;
+}
+.lu-control-panel[data-variant='cards'] .lu-control {
+  border-radius: var(--lu-radius-md);
+  background: var(--lu-subtle);
+  margin-top: 0;
+}
+.lu-control-panel[data-variant='cards'] .lu-control::before {
+  display: none;
+}
+.lu-profile,
+.lu-product {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 13px;
+  padding: 18px;
+}
+.lu-profile > div,
+.lu-product-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: auto;
+  gap: 4px;
+}
+.lu-profile strong,
+.lu-product-info strong {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 650;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.lu-profile strong > svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--lu-primary);
+  stroke: var(--lu-surface);
+}
+.lu-profile > div > span,
+.lu-product-info > span:not(.lu-tag) {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--lu-secondary-ink);
+}
+.lu-profile[data-variant='vertical'] {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.lu-profile[data-variant='vertical'] strong {
+  justify-content: center;
+}
+.lu-profile[data-variant='compact'],
+.lu-product[data-variant='compact'] {
+  padding: 12px;
+}
+.lu-product {
+  gap: 17px;
+  container-type: inline-size;
+}
+.lu-product-image {
+  width: 40%;
+  position: relative;
+  flex: none;
+  align-self: center;
+}
+.lu-product-image img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: var(--lu-radius-sm);
+  aspect-ratio: 1;
+}
+.lu-product-image > .lu-btn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  --h: 29px;
+  --icon: 14px;
+}
+.lu-product-image > .lu-btn[aria-pressed='true'] {
+  color: #ed4364;
+}
+.lu-product-info {
+  gap: 5px;
+  align-items: flex-start;
+}
+.lu-product-buy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 5px;
+}
+.lu-product-buy b {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.lu-product[data-variant='compact'] .lu-product-image {
+  width: 30%;
+}
+.lu-product[data-variant='compact'] .lu-product-info strong {
+  font-size: 14px;
+}
+.lu-product[data-variant='compact'] .lu-product-image > .lu-btn {
+  top: 4px;
+  right: 4px;
+}
+.lu-product[data-variant='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+}
+.lu-product[data-variant='vertical'] .lu-product-info {
+  padding: 0 4px 4px;
+}
+.lu-product[data-variant='vertical'] .lu-product-image {
+  width: 100%;
+}
+.lu-product[data-variant='vertical'] img {
+  aspect-ratio: 4/3;
+}
+@container (max-width:250px) {
+  .lu-product-info strong {
+    font-size: 14px;
+  }
+  .lu-product-buy b {
+    font-size: 16px;
+  }
+}
+.lu-calendar {
+  width: min(290px, 100%);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.lu-popover .lu-calendar {
+  width: min(290px, calc(100vw - 58px));
+}
+.lu-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 15px;
+}
+.lu-month strong {
+  font-weight: 650;
+}
+.lu-week,
+.lu-date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+}
+.lu-week {
+  color: var(--lu-muted-ink);
+  font-size: 12px;
+  margin: 10px 0;
+}
+.lu-date-grid {
+  row-gap: 4px;
+}
+.lu-date-grid button {
+  width: 90%;
+  max-width: 36px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+.lu-date-grid button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.lu-date-grid button[aria-current] {
+  box-shadow: inset 0 0 0 1px var(--lu-primary);
+  color: var(--lu-primary-ink);
+  font-weight: 650;
+}
+.lu-date-grid button[aria-pressed='true'] {
+  color: var(--lu-on-primary);
+  background: var(--lu-primary);
+  font-weight: 650;
+}
+.lu-calendar[data-variant='rounded'] .lu-date-grid button {
+  border-radius: var(--lu-radius-xs);
+}
+.lu-calendar[data-variant='soft'] .lu-date-grid button[aria-pressed='true'] {
+  color: var(--lu-primary-ink);
+  background: var(--lu-primary-soft);
+}
+.lu-date-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 46px;
+  padding: 0 15px;
+  box-shadow: inset 0 0 0 1px var(--lu-border);
+  border-radius: var(--lu-radius-sm);
+  text-align: left;
+}
+.lu-date-picker > span {
+  flex: auto;
+}
+.lu-date-picker svg {
+  width: 18px;
+  height: 18px;
+  color: var(--lu-secondary-ink);
+}
+.lu-date-picker[data-variant='filled'] {
+  background: var(--lu-subtle);
+  box-shadow: none;
+}
+.lu-date-picker[data-variant='soft'] {
+  background: var(--lu-primary-soft);
+  color: var(--lu-primary-ink);
+  box-shadow: none;
+}
+.lu-date-picker:disabled {
+  opacity: 0.45;
+}

@@ -1,0 +1,7 @@
+.work/
+dist/
+site-dist/
+public/downloads/
+release/
+src/lib/defaults.generated.css
+scripts/design/fixtures.generated.json

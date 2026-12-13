@@ -1,0 +1,376 @@
+.lu-player {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 430px;
+  padding: 19px 22px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.lu-player[data-variant='liquid'] {
+  --glass-strength: calc(var(--lu-glass-fill) - 13%);
+  --glass: #150e29;
+  box-shadow:
+    var(--lu-glint),
+    0 6px 24px -6px #1514433d;
+  --lu-focus: #fff;
+}
+.lu-player-track,
+.lu-player-controls,
+.lu-player-times {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.lu-player-cover {
+  width: 55px;
+  height: 55px;
+  border-radius: var(--lu-radius-sm);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background-color: var(--lu-subtle);
+  color: var(--lu-primary-ink);
+  box-shadow: 0 3px 10px #18133422;
+  flex: none;
+}
+.lu-player-copy {
+  min-width: 0;
+  flex: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.lu-player-copy > * {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lu-player-copy strong {
+  font-size: 17px;
+  font-weight: 670;
+  line-height: 1.35;
+  letter-spacing: -0.028em;
+}
+.lu-player-copy span {
+  font-size: 12.5px;
+  font-weight: 440;
+  opacity: 0.97;
+}
+.lu-player-seek {
+  margin: 7px 0 0;
+}
+.lu-player-seek .lu-slider {
+  --accent: currentColor;
+  --bar: color-mix(in srgb, currentColor 30%, transparent);
+}
+.lu-player-seek .lu-slider-body {
+  min-height: 24px;
+  height: 24px;
+}
+.lu-player-times {
+  margin-top: -2px;
+  color: inherit;
+  justify-content: space-between;
+  font-size: 10px;
+  line-height: 1.25;
+  opacity: 0.98;
+  font-weight: 500;
+}
+.lu-player-controls {
+  justify-content: space-between;
+  margin-top: -2px;
+  gap: 5px;
+}
+.lu-player button {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: 34px;
+  min-width: 34px;
+  color: inherit;
+  transition:
+    transform var(--lu-motion-fast) var(--lu-spring),
+    background var(--lu-motion-fast);
+  border-radius: 50%;
+}
+.lu-player button:active {
+  transform: scale(0.9);
+}
+.lu-player button > svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+}
+.lu-player button[aria-pressed='false'] {
+  opacity: 0.94;
+}
+.lu-player-controls button[aria-pressed='true'] {
+  background: color-mix(in srgb, currentColor 19%, transparent);
+}
+.lu-player-controls button[aria-pressed] > svg {
+  width: 17px;
+  height: 17px;
+}
+.lu-player .lu-player-fav {
+  margin-right: -6px;
+}
+.lu-player .lu-player-fav > svg {
+  width: 21px;
+  height: 21px;
+}
+.lu-player .lu-player-fav[aria-pressed='true'] {
+  color: #ff4d7b;
+  filter: drop-shadow(0 1px 4px #ffffff4a);
+}
+.lu-player .lu-player-play {
+  height: 46px;
+  width: 46px;
+  background: var(--lu-primary);
+  color: var(--lu-on-primary);
+  box-shadow: 0 3px 7px #0c0c3918;
+}
+.lu-player[data-variant='liquid'] .lu-player-play {
+  color: #272140;
+  background: white;
+}
+.lu-player .lu-player-play > .lucide-play {
+  margin-left: 3px;
+}
+.lu-player .lu-player-play > svg {
+  width: 21px;
+  height: 21px;
+}
+.lu-player[data-variant='compact'] {
+  padding: 14px 17px 6px;
+}
+.lu-player[data-variant='compact'] .lu-player-controls {
+  gap: 2px;
+}
+.lu-player[data-variant='compact'] .lu-player-controls button {
+  width: 26px;
+  min-width: 26px;
+}
+.lu-player[data-variant='compact'] .lu-player-controls button.lu-player-play {
+  width: 34px;
+  height: 34px;
+}
+.lu-player[data-variant='compact'] .lu-player-controls button > svg {
+  width: 15px;
+  height: 15px;
+}
+.lu-player[data-variant='compact'] .lu-player-cover {
+  width: 43px;
+  height: 43px;
+}
+.lu-player[data-variant='compact'] .lu-player-seek {
+  margin-top: 0;
+}
+.lu-player[data-variant='compact'] .lu-player-copy strong {
+  font-size: 14px;
+}
+@container (max-width:245px) {
+  .lu-player-track {
+    gap: 8px;
+  }
+  .lu-player-copy strong {
+    font-size: 15px;
+  }
+  .lu-player-copy span {
+    font-size: 12px;
+  }
+  .lu-player-cover {
+    width: 44px;
+    height: 44px;
+  }
+  .lu-player-controls {
+    gap: 2px;
+  }
+  .lu-player[data-variant='compact'] .lu-player-cover {
+    display: none;
+  }
+}
+.lu-carousel {
+  width: 100%;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--lu-radius-lg);
+  touch-action: pan-y;
+  user-select: none;
+  isolation: isolate;
+  background: var(--lu-subtle);
+}
+.lu-slides,
+.lu-slide,
+.lu-slide > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+.lu-slide {
+  transition: opacity var(--lu-motion-normal) var(--lu-ease);
+  opacity: 0;
+  pointer-events: none;
+}
+.lu-slide[data-active='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.lu-carousel > .lu-icon-btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+.lu-carousel .lu-prev {
+  left: 13px;
+}
+.lu-carousel .lu-next {
+  right: 13px;
+}
+.lu-dots {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lu-dots button {
+  padding: 10px 5px;
+  display: grid;
+  place-items: center;
+}
+.lu-dots button span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: #fffa;
+  box-shadow: 0 0 2px #0003;
+  transition: all var(--lu-motion-normal) var(--lu-spring);
+}
+.lu-dots button[aria-current='true'] span {
+  width: 19px;
+  background: white;
+}
+.lu-image-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  isolation: isolate;
+}
+.lu-image-card > img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.lu-image-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 18px;
+}
+.lu-image-caption > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.lu-image-caption strong {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+.lu-image-caption > div > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  opacity: 0.93;
+  font-size: 13px;
+  font-weight: 460;
+}
+.lu-image-caption > div > small {
+  font-size: 12px;
+  opacity: 0.92;
+}
+.lu-image-card[data-variant='overlay'] .lu-image-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  border-radius: 0;
+  background: linear-gradient(0deg, rgba(4, 11, 18, 0.68), rgba(4, 11, 18, 0.4) 55%, transparent 100%);
+  padding: 62px 22px 22px;
+  color: white;
+}
+.lu-image-card[data-variant='glass'] .lu-image-caption {
+  position: absolute;
+  inset: auto 13px 13px 13px;
+  padding: 15px 17px;
+  --glass-strength: calc(var(--lu-glass-fill) - 12%);
+}
+.lu-image-card[data-variant='stacked'] .lu-image-caption {
+  border-radius: 0;
+  background: none;
+}
+.lu-player[data-variant='immersive'] {
+  --lu-focus: #fff;
+  max-width: 420px;
+  color: #fff;
+  padding: 24px 25px;
+  border-radius: var(--lu-radius-xl);
+  background: linear-gradient(180deg, rgba(20, 15, 38, 0.32), rgba(20, 17, 39, 0.76));
+}
+.lu-player[data-variant='immersive'] .lu-player-track {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  row-gap: 26px;
+}
+.lu-player[data-variant='immersive'] .lu-player-cover {
+  grid-column: 1/-1;
+  justify-self: center;
+  width: min(93%, 270px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--lu-radius-lg);
+  box-shadow:
+    0 16px 38px -6px #0b041957,
+    0 2px 8px #140d2926;
+}
+.lu-player[data-variant='immersive'] .lu-player-copy strong {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.lu-player[data-variant='immersive'] .lu-player-copy span {
+  font-size: 14px;
+  opacity: 0.83;
+}
+.lu-player[data-variant='immersive'] .lu-player-fav svg {
+  width: 24px;
+  height: 24px;
+}
+.lu-player[data-variant='immersive'] .lu-player-times {
+  font-size: 11px;
+  margin-top: 1px;
+}
+.lu-player[data-variant='immersive'] .lu-player-controls {
+  margin-top: 12px;
+}
+.lu-player[data-variant='immersive'] .lu-player-controls button > svg {
+  width: 23px;
+  height: 23px;
+}
+.lu-player[data-variant='immersive'] .lu-player-controls button[aria-pressed] > svg {
+  width: 19px;
+  height: 19px;
+}
+.lu-player[data-variant='immersive'] .lu-player-controls .lu-player-play {
+  background: #fff;
+  color: #1c162d;
+  width: 58px;
+  height: 58px;
+}
