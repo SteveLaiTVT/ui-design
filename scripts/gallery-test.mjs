@@ -85,9 +85,12 @@ export async function checkGallery(base) {
         const url = new URL(href)
         if (url.protocol === 'blob:') continue
         assert.equal(url.origin, origin)
-        const response = await page.request.head(href)
-        assert.equal(response.status(), 200, href)
-        assert.ok(Number(response.headers()['content-length']) > 1000, file)
+        const [status, size] = await page.evaluate(async (url) => {
+          const response = await fetch(url, { method: 'HEAD' })
+          return [response.status, Number(response.headers.get('content-length'))]
+        }, href)
+        assert.equal(status, 200, href)
+        assert.ok(size > 1000, file)
         assert.equal(url.pathname.split('/').at(-1), file)
       }
       assert.deepEqual(issues, [])
