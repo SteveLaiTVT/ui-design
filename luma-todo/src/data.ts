@@ -46,7 +46,9 @@ export function useBoard() {
   }
   const [cap, setCap] = useState<Cap>({ mode: 'offline' })
   const [space, choose] = useState<Space>(() =>
-    saved<Space>(scopeKey, site && base.hostname === '127.0.0.1' ? 'shared' : 'demo'),
+    !embedded && !site && base.searchParams.get('capture') === 'demo'
+      ? 'demo'
+      : saved<Space>(scopeKey, site && base.hostname === '127.0.0.1' ? 'shared' : 'demo'),
   )
   const [connection, connect] = useState<Connection>(site ? 'loading' : 'offline')
   const chosen = useRef(false)

@@ -738,16 +738,6 @@ main > * {
 .primary-button.full {
   width: 100%;
 }
-.create-task {
-  font-size: 15px;
-  min-height: 42px;
-  padding: 0 18px;
-}
-.create-task svg {
-  width: 19px;
-  height: 19px;
-  stroke-width: 2.15;
-}
 .primary-button.critical {
   background: #bb3344;
   color: white;

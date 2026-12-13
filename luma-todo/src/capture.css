@@ -1,0 +1,900 @@
+.capture-buttons,
+.record-commit {
+  background: linear-gradient(168deg, color-mix(in srgb, var(--color), #fff 9%), var(--color) 62%);
+  color: var(--lu-on-primary);
+  box-shadow:
+    inset 0 1px 0 #ffffff38,
+    0 3px 9px color-mix(in srgb, var(--color) 18%, transparent);
+}
+.capture-buttons {
+  --capture-h: 44px;
+  display: flex;
+  align-items: center;
+  flex: none;
+  border-radius: 14px;
+}
+.dock-tabs .capture-buttons {
+  --capture-h: 48px;
+  margin-left: 5px;
+  border-radius: 16px;
+}
+.app .capture-buttons button:is(.voice-add, .type-add) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 7px;
+  height: var(--capture-h);
+  min-height: var(--capture-h);
+  color: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  font-weight: 620;
+  border-radius: inherit;
+  padding: 0 14px;
+  outline-offset: 1px;
+}
+.app .capture-buttons button.voice-add {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.app .capture-buttons button.type-add {
+  width: calc(var(--capture-h) + 1px);
+  padding: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.capture-buttons .type-add:before {
+  content: '';
+  width: 1px;
+  height: 44%;
+  background: currentColor;
+  opacity: 0.29;
+  position: absolute;
+  left: 0;
+}
+.app .capture-buttons .type-add i {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 2px var(--color);
+}
+.app .capture-buttons button.type-add svg {
+  width: 21px;
+  height: 21px;
+}
+.app .capture-buttons button.voice-add svg {
+  width: 23px;
+  height: 23px;
+}
+.app .capture-buttons button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.capture-modal::backdrop {
+  background: #13213a47;
+  backdrop-filter: blur(4px) saturate(0.88);
+  -webkit-backdrop-filter: blur(4px) saturate(0.88);
+}
+.capture-modal {
+  --pulse: color-mix(in srgb, var(--color) 65%, #899aff);
+  --side: 26px;
+  width: min(510px, 100% - 40px);
+  border-radius: 26px;
+  background: var(--raised);
+}
+.capture-modal .modal-surface {
+  container-type: inline-size;
+  container-name: capture;
+}
+.capture-modal:is(.mode-voice, .mode-sample, .mode-organizing) .modal-surface {
+  background: radial-gradient(
+    ellipse 86% 52% at 50% 70%,
+    color-mix(in srgb, var(--color) 7.5%, transparent),
+    transparent
+  );
+}
+.app .capture-modal .modal-head {
+  padding: 17px var(--side) 14px;
+  gap: 10px;
+}
+.app .capture-modal .modal-head h2 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.app .capture-modal .modal-head .icon {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: var(--field);
+}
+.capture-heading,
+.capture-undo,
+.capture-space,
+.capture-clock,
+.capture-facts,
+.capture-facts span,
+.capture-original summary,
+.cap-notice,
+.capture-ask > div,
+.receipt-title,
+.voice-actions,
+.record-commit,
+.compose-actions,
+.receipt-actions,
+.try-line button,
+.intake-question {
+  display: flex;
+  align-items: center;
+}
+.capture-heading {
+  gap: 9px;
+  white-space: nowrap;
+}
+.capture-heading img {
+  border-radius: 8px;
+}
+.saved-check {
+  width: 25px;
+  height: 25px;
+  fill: var(--green);
+  color: var(--raised);
+  stroke-width: 2.1;
+}
+.capture-clock {
+  gap: 7px;
+  color: var(--secondary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  padding-right: 8px;
+  font-weight: 560;
+}
+.capture-clock i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f0525c;
+  box-shadow: 0 0 0 4px #f0525c1a;
+}
+.capture-clock.stopped i {
+  background: var(--muted);
+  box-shadow: none;
+}
+.capture-undo,
+.capture-space {
+  min-height: 40px;
+  padding: 0 6px;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 540;
+  border-radius: 10px;
+}
+.capture-undo {
+  font-size: 14px;
+}
+.capture-undo svg {
+  width: 16px;
+  height: 16px;
+}
+.capture-space svg {
+  width: 13px;
+  height: 13px;
+}
+.capture-scroll {
+  padding: 8px var(--side) 10px;
+  overflow: auto;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.recorder {
+  padding-top: 18px;
+  padding-bottom: 12px;
+}
+.voice-context,
+.cap-question-text {
+  font-size: 15px;
+  font-weight: 580;
+  color: var(--tint);
+  margin-bottom: 10px;
+}
+.voice-invitation,
+.voice-caption {
+  font-size: 23px;
+  letter-spacing: -0.018em;
+  font-weight: 550;
+  line-height: 1.65;
+  min-height: 124px;
+}
+.voice-invitation p {
+  font-size: 25px;
+  font-weight: 650;
+}
+.voice-invitation span {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--muted);
+  font-weight: 470;
+}
+.voice-caption {
+  max-height: clamp(154px, 30dvh, 280px);
+  overflow: auto;
+  white-space: pre-wrap;
+  scrollbar-width: thin;
+}
+.voice-caption:after,
+.voice-invitation p:after {
+  content: '';
+  display: inline-block;
+  height: 1em;
+  width: 2.5px;
+  border-radius: 3px;
+  vertical-align: -0.12em;
+  background: var(--color);
+  animation: cursor-blink 1.15s ease-in-out infinite;
+}
+.voice-caption:has(+ .still):after,
+.voice-invitation:has(+ .still) p:after {
+  visibility: hidden;
+}
+.speech-signal {
+  display: flex;
+  align-items: center;
+  height: 83px;
+  justify-content: space-between;
+  margin: 18px 0 9px;
+  padding: 0 1%;
+}
+.speech-signal i {
+  width: 0.99%;
+  max-width: 4px;
+  min-height: 3px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color), var(--raised) var(--ratio));
+  height: calc(3px + var(--height) * 0.22);
+  transform-origin: center;
+  animation: sound-level var(--tempo) ease-in-out var(--offset) infinite alternate;
+  transition: height 0.3s;
+}
+.speech-signal.active i {
+  height: var(--height);
+}
+.speech-signal.still i {
+  height: calc(2px + var(--height) * 0.095);
+  animation: none;
+  opacity: 0.6;
+}
+@keyframes sound-level {
+  0% {
+    transform: scaleY(0.5);
+  }
+  38% {
+    transform: scaleY(1);
+  }
+  60% {
+    transform: scaleY(0.74);
+  }
+  100% {
+    transform: scaleY(0.4);
+  }
+}
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes cap-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cap-spin {
+  animation: cap-turn 1s linear infinite;
+}
+.capture-bottom {
+  padding: 16px var(--side) 22px;
+  flex: none;
+}
+.voice-actions,
+.compose-actions,
+.receipt-actions {
+  gap: 12px;
+}
+.voice-actions {
+  justify-content: center;
+  gap: clamp(14px, 5cqw, 32px);
+}
+.record-side {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--field);
+  color: var(--text);
+  flex: none;
+}
+.voice-actions .record-side {
+  background: var(--raised);
+  border: 1px solid var(--edge);
+}
+.record-side svg {
+  width: 22px;
+  height: 22px;
+}
+.voice-actions .record-side:first-child svg {
+  fill: currentColor;
+  width: 18px;
+  height: 18px;
+}
+.record-commit,
+.receipt-actions .secondary-button {
+  justify-content: center;
+  min-height: 50px;
+  border-radius: 16px;
+  padding: 0 20px;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 630;
+  text-align: center;
+}
+.record-commit:disabled {
+  box-shadow: none;
+}
+.record-commit svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.25;
+}
+.voice-actions .record-commit {
+  min-height: 54px;
+  font-size: 17px;
+  flex: 1;
+  max-width: 235px;
+  border-radius: 100px;
+}
+.voice-actions .record-commit svg {
+  width: 23px;
+  height: 23px;
+}
+.mic-note,
+.receipt-location {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 440;
+  margin-top: 16px;
+  text-align: center;
+}
+.thinking {
+  color: var(--secondary);
+  text-align: center;
+  padding: 42px var(--side) 50px;
+}
+.thinking .speech-signal {
+  margin: 0 0 30px;
+}
+.type-area {
+  padding-top: 7px;
+  padding-bottom: 9px;
+}
+.text-well {
+  position: relative;
+}
+.text-well textarea {
+  display: block;
+  width: 100%;
+  font-size: 19px;
+  font-weight: 490;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  caret-color: var(--color);
+  color: var(--ink);
+  height: clamp(123px, 22dvh, 196px);
+  resize: none;
+  padding: 6px 33px 6px 0;
+  overflow-wrap: anywhere;
+  outline: none;
+  scrollbar-width: thin;
+}
+.text-well textarea::placeholder {
+  color: var(--muted);
+  font-weight: 440;
+}
+.clear-capture,
+.receipt-title button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 50%;
+}
+.clear-capture {
+  position: absolute;
+  top: 2px;
+  right: -5px;
+}
+.clear-capture svg {
+  width: 19px;
+  height: 19px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--field);
+}
+.capture-count {
+  display: block;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+}
+.capture-count[data-over='true'] {
+  color: var(--danger, #b64628);
+}
+.cap-notice {
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  align-items: flex-start;
+  color: var(--secondary);
+  background: var(--field);
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+.cap-notice svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.try-line button {
+  color: var(--tint);
+  gap: 7px;
+  font-size: 13px;
+  border-radius: 22px;
+  padding: 0 10px 0 13px;
+  background: var(--soft);
+  min-height: 38px;
+  margin-top: 10px;
+  font-weight: 540;
+}
+.try-line button svg {
+  width: 18px;
+  height: 18px;
+}
+.try-line button svg:last-child {
+  width: 14px;
+  height: 14px;
+}
+.compose-actions .record-commit {
+  margin-left: auto;
+  min-width: 132px;
+  border-radius: 32px;
+}
+.capture-manual {
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 44px;
+  font-weight: 540;
+  padding: 0 4px;
+}
+.capture-receipt {
+  padding-top: 7px;
+  padding-bottom: 4px;
+  outline: none;
+}
+.receipt-title {
+  align-items: flex-start;
+  gap: 6px;
+}
+.receipt-title h3 {
+  font-size: 24px;
+  letter-spacing: -0.025em;
+  line-height: 1.48;
+  font-weight: 670;
+  flex: 1;
+}
+.receipt-title button {
+  flex: none;
+  margin: -2px 0 0;
+}
+.receipt-title button svg {
+  width: 18px;
+  height: 18px;
+}
+.capture-facts {
+  flex-wrap: wrap;
+  gap: 8px 7px;
+  margin-top: 13px;
+}
+.capture-facts span {
+  gap: 5px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--field);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-weight: 510;
+}
+.capture-facts span[data-fact='note'] {
+  color: var(--tint);
+  background: var(--soft);
+}
+.capture-facts svg {
+  width: 15px;
+  height: 15px;
+}
+.receipt-steps {
+  list-style: none;
+  padding: 17px 0 0;
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  display: grid;
+  gap: 14px;
+}
+.receipt-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.6;
+  font-size: 15px;
+  font-weight: 490;
+}
+.receipt-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  background: var(--soft);
+  border-radius: 50%;
+  color: var(--tint);
+  font-size: 12px;
+  font-weight: 610;
+  margin-top: 1px;
+}
+.capture-original {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.capture-original summary {
+  list-style: none;
+  min-height: 40px;
+  gap: 4px;
+  width: fit-content;
+  margin-left: -3px;
+  border-radius: 5px;
+}
+.capture-original summary::-webkit-details-marker {
+  display: none;
+}
+.capture-original summary svg {
+  width: 15px;
+  height: 15px;
+}
+.capture-original[open] summary svg {
+  transform: rotate(90deg);
+}
+.capture-original p {
+  white-space: pre-wrap;
+  color: var(--secondary);
+  line-height: 1.75;
+  padding: 0 0 4px 16px;
+}
+.capture-ask {
+  background: var(--soft);
+  padding: 16px;
+  margin-top: 12px;
+  border-radius: 16px;
+}
+.capture-ask > div {
+  gap: 8px;
+  font-size: 16px;
+}
+.capture-ask b {
+  font-weight: 610;
+}
+.capture-ask p {
+  font-size: 13px;
+  margin-top: 6px;
+  color: var(--secondary);
+}
+.intake-question {
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 14px;
+  padding: 11px 14px;
+  background: var(--soft);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 520;
+}
+.intake-question span {
+  flex: 1;
+}
+.intake-question b {
+  font-weight: 590;
+  color: var(--tint);
+}
+.receipt-actions .secondary-button {
+  flex: 1;
+}
+.receipt-actions .record-commit {
+  flex: 1.55;
+}
+.receipt-actions .record-commit span:not(.portrait) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.receipt-actions .portrait {
+  --size: 26px;
+  box-shadow: 0 0 0 1px #ffffff80;
+}
+.receipt-actions .record-commit svg {
+  width: 19px;
+  height: 19px;
+}
+.receipt-foot {
+  padding-top: 18px;
+}
+@media (hover: hover) {
+  .capture-buttons button:hover {
+    background: #ffffff1a;
+  }
+  .capture-undo:hover,
+  .capture-manual:hover,
+  .capture-space:is(button):hover,
+  .capture-original summary:hover,
+  .receipt-title button:hover {
+    color: var(--tint);
+  }
+  .record-side:hover,
+  .receipt-title button:hover {
+    background: var(--soft);
+  }
+  .record-commit:enabled:hover {
+    filter: brightness(1.06);
+  }
+}
+@media (max-width: 620px) {
+  .app .modal.capture-modal:not(.nav-modal) {
+    --side: 23px;
+    border-radius: 27px 27px 0 0;
+  }
+  .app .capture-modal .modal-head {
+    padding: 16px var(--side) 12px;
+  }
+  .voice-caption,
+  .voice-invitation {
+    font-size: 22px;
+    min-height: 150px;
+  }
+  .voice-invitation p {
+    font-size: 23px;
+  }
+  .record-commit,
+  .receipt-actions .secondary-button {
+    padding-inline: 13px;
+  }
+  .dock-tabs:has(.capture-buttons) {
+    padding-right: 14px;
+    gap: 2px;
+  }
+}
+@media (max-width: 374px) {
+  .app .modal.capture-modal:not(.nav-modal) {
+    --side: 17px;
+  }
+  .app .dock-tabs .voice-add span {
+    display: none;
+  }
+  .app .dock-tabs .capture-buttons .voice-add {
+    width: 54px;
+    padding: 0;
+  }
+  .app .dock-tabs .capture-buttons {
+    --capture-h: 45px;
+    margin-left: 2px;
+  }
+}
+.app[data-geometry='phone'] .modal.capture-modal {
+  bottom: var(--kbd, 0px);
+}
+.app[data-geometry='phone'] .modal.capture-modal:not(.nav-modal) .modal-surface {
+  max-height: calc(min(100dvh, var(--vis, 100dvh)) - 14px - env(safe-area-inset-top));
+}
+.app:is([data-geometry='book'], [data-geometry='table']) .dock-tabs .capture-buttons {
+  --capture-h: 44px;
+  margin: 0;
+}
+.app:is([data-geometry='book'], [data-geometry='table']) .dock-tabs .voice-add span {
+  display: none;
+}
+.app:is([data-geometry='book'], [data-geometry='table']) .dock-tabs .capture-buttons button.voice-add {
+  width: 49px;
+  padding: 0;
+}
+.app[data-geometry='book'] .modal.capture-modal:not(.nav-modal) {
+  --side: 16px;
+  border-radius: 18px;
+}
+@container capture (max-width:364px) {
+  .app .capture-modal .modal-head {
+    gap: 4px;
+    padding-block: 11px;
+  }
+  .app .capture-modal .modal-head h2 {
+    font-size: 16px;
+  }
+  .capture-heading {
+    gap: 6px;
+  }
+  .capture-heading img {
+    width: 22px;
+    height: 22px;
+  }
+  .voice-invitation p,
+  .receipt-title h3 {
+    font-size: 21px;
+  }
+  .voice-caption {
+    font-size: 20px;
+  }
+  .capture-space {
+    font-size: 12px;
+    gap: 1px;
+    padding: 0 3px;
+    white-space: normal;
+  }
+  .voice-actions,
+  .compose-actions,
+  .receipt-actions {
+    gap: 8px;
+  }
+  .record-commit,
+  .receipt-actions .secondary-button {
+    padding-inline: 10px;
+    font-size: 15px;
+    gap: 6px;
+  }
+  .compose-actions .record-commit {
+    min-width: 104px;
+  }
+  .record-side {
+    width: 44px;
+    height: 44px;
+  }
+  .voice-actions .record-commit {
+    min-height: 48px;
+    font-size: 16px;
+    padding-inline: 8px;
+  }
+  .capture-manual {
+    font-size: 13px;
+    padding: 0 2px;
+  }
+  .mic-note {
+    font-size: 11px;
+  }
+  .capture-ask {
+    padding: 12px;
+  }
+}
+@container capture (max-width:296px) {
+  .capture-modal .capture-heading img {
+    display: none;
+  }
+  .capture-space {
+    max-width: 80px;
+  }
+  .receipt-actions .record-commit .portrait {
+    display: none;
+  }
+  .receipt-actions .secondary-button,
+  .receipt-actions .record-commit {
+    font-size: 14px;
+    padding: 0 7px;
+  }
+  .app .capture-modal .modal-head h2 {
+    font-size: 15px;
+  }
+}
+.app[data-geometry='table'] .capture-modal .modal-head {
+  padding-block: 5px;
+}
+[data-geometry='table'] .capture-modal .capture-bottom {
+  padding-block: 8px 12px;
+}
+[data-geometry='table'] .capture-modal :is(.mic-note, .receipt-location) {
+  margin-top: 7px;
+}
+[data-geometry='table'] .capture-modal .recorder {
+  padding-block: 4px;
+}
+[data-geometry='table'] .capture-modal :is(.voice-caption, .voice-invitation) {
+  font-size: 18px;
+  min-height: 74px;
+  max-height: 108px;
+}
+[data-geometry='table'] .capture-modal .speech-signal {
+  height: 46px;
+  margin: 5px auto;
+}
+[data-geometry='table'] .capture-modal .text-well textarea {
+  height: 85px;
+}
+@media (max-height: 540px) {
+  .app .capture-modal .modal-head {
+    padding-block: 6px;
+  }
+  .capture-bottom {
+    padding-block: 7px 12px;
+  }
+  .mic-note,
+  .receipt-location {
+    margin-top: 6px;
+  }
+  .recorder {
+    padding-top: 4px;
+  }
+  .voice-caption,
+  .voice-invitation {
+    min-height: 76px;
+    font-size: 18px;
+    max-height: 110px;
+  }
+  .speech-signal {
+    height: 50px;
+    margin: 6px auto;
+  }
+  .text-well textarea {
+    height: 90px;
+  }
+  .record-commit,
+  .receipt-actions .secondary-button,
+  .voice-actions .record-commit {
+    min-height: 44px;
+  }
+}
+.append-intake {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 41px;
+  color: var(--tint);
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 9px;
+  margin-top: 4px;
+}
+.append-intake svg {
+  width: 16px;
+  height: 16px;
+}
+.toast:has(button) span {
+  overflow-wrap: anywhere;
+}
+.voice-caption mark {
+  color: var(--tint);
+  background: linear-gradient(transparent 71%, color-mix(in srgb, var(--color) 10%, transparent) 71%);
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

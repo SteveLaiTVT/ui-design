@@ -4,6 +4,7 @@ import { Preview } from './preview'
 import './main.css'
 import './panels.css'
 import './responsive.css'
+import './capture.css'
 import './preview.css'
 
 const root = document.documentElement

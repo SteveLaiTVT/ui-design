@@ -23,6 +23,8 @@ import {
   ChartColumn,
   Presentation,
   Wallet,
+  MapPin,
+  ShieldCheck,
   CalendarDays,
   Mail,
   MessageCircleQuestion,
@@ -45,6 +47,26 @@ import {
   selfManaged,
 } from './state'
 import type { Face, Task, Step, Person, Board, Category, Pending, Phase } from './state'
+const iconByFact = { time: CalendarDays, route: MapPin, budget: Wallet, note: ShieldCheck }
+const highlights = (task: Task) =>
+  task.facts?.filter((f) => !task.title.includes(f.text) || f.kind === 'note')
+export function Facts({ task }: { task: Task }) {
+  const items = highlights(task)
+  if (!items?.length) return null
+  return (
+    <div className="capture-facts">
+      {items.map(({ kind, text }, i) => {
+        const Icon = iconByFact[kind]
+        return (
+          <span key={i} data-fact={kind}>
+            <Icon />
+            {text}
+          </span>
+        )
+      })}
+    </div>
+  )
+}
 export const words: Record<Phase, string> = {
   active: '进行中',
   waiting: '等待中',
@@ -209,6 +231,16 @@ export function Row({
   const done = phase === 'done'
   const check = mine && tick && t.steps.length === 1
   const simple = check && !t.checklist
+  const summary =
+    simple && (!t.clarify || done)
+      ? t.facts
+        ? highlights(t)
+            ?.map((f) => f.text)
+            .join(' · ')
+        : t.goal !== t.title
+          ? t.goal
+          : ''
+      : line
   return (
     <div
       className={
@@ -240,7 +272,7 @@ export function Row({
             <strong>{t.title}</strong>
             {parallel > 1 && <span className="parallel">{parallel} 步并行</span>}
           </span>
-          {(!simple || t.goal !== t.title) && <span className="summary">{simple ? t.goal : line}</span>}
+          {summary && <span className="summary">{summary}</span>}
         </span>
         {!simple && (
           <>
@@ -410,12 +442,16 @@ export function Modal({
   close,
   children,
   kind = '',
+  heading,
+  actions,
   back,
 }: {
   title: string
   close: () => void
   children: ReactNode
   kind?: string
+  heading?: ReactNode
+  actions?: ReactNode
   back?: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -473,7 +509,8 @@ export function Modal({
               <ArrowLeft />
             </Icon>
           ) : null}
-          <h2>{title}</h2>
+          <h2>{heading ?? title}</h2>
+          {actions}
           <Icon text="关闭" click={close}>
             <X />
           </Icon>
@@ -575,6 +612,7 @@ export function Detail({
             <h2>{t.title}</h2>
           </div>
         </div>
+        <Facts task={t} />
         {t.goal !== t.title && (
           <p className="goal">
             {lengthy && !fullGoal

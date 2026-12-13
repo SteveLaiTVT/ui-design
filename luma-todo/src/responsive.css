@@ -375,27 +375,6 @@
   background: var(--color);
   box-shadow: 0 0 0 1.5px var(--surface);
 }
-.dock-tabs button.quick-add {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  min-height: 46px;
-  flex: none;
-  align-self: center;
-  margin-left: 13px;
-  border-radius: 15px;
-  background: var(--color);
-  color: var(--lu-on-primary);
-  box-shadow:
-    inset 0 1px 1px #ffffff33,
-    0 3px 9px color-mix(in srgb, var(--color) 20%, transparent);
-}
-.dock-tabs .quick-add svg {
-  width: 25px;
-  height: 25px;
-  stroke-width: 2.05;
-}
 :is([data-geometry='phone'], [data-geometry='book'], [data-geometry='table']) .section-title {
   min-height: 35px;
   margin-bottom: 4px;
@@ -693,12 +672,6 @@
   [data-geometry='phone'] .sheet .meter {
     width: 101px;
     gap: 6px;
-  }
-  .dock-tabs button.quick-add {
-    margin-left: 6px;
-    width: 43px;
-    height: 43px;
-    min-height: 43px;
   }
   .dock-tabs button {
     font-size: 11px;
@@ -1062,9 +1035,6 @@
 [data-geometry='book'] .dock-tabs {
   padding-right: 13px;
 }
-[data-geometry='book'] .dock-tabs button.quick-add {
-  margin-left: 5px;
-}
 [data-geometry='book'] .toast {
   left: calc(var(--split) / 2);
   max-width: calc(var(--split) - 18px);
@@ -1360,18 +1330,6 @@
   [data-geometry='table'] .dock-tabs button[aria-current] {
     background: var(--soft);
   }
-  [data-geometry='table'] .dock-tabs button.quick-add {
-    margin-left: 6px;
-    min-height: 39px;
-    width: 39px;
-    height: 39px;
-    padding: 0;
-    justify-content: center;
-  }
-  [data-geometry='table'] .dock-tabs .quick-add svg {
-    width: 21px;
-    height: 21px;
-  }
   [data-geometry='table'] .second .detail-content {
     display: grid;
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
@@ -1617,14 +1575,14 @@
   padding-left: 9px;
   gap: 9px;
 }
-[data-personal='true'] .dock-tabs button:not(.quick-add) {
+[data-personal='true'] .dock-tabs > button {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
   font-size: 14px;
 }
-[data-personal='true'] .dock-tabs button:not(.quick-add) svg {
+[data-personal='true'] .dock-tabs > button svg {
   width: 20px;
   height: 20px;
 }

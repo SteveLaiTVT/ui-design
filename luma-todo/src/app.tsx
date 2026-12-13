@@ -42,6 +42,9 @@ import { Decision, Appearance, SearchBox, ConnectionBox, Files, defaults } from 
 import { useBoard, saved, persist, embedded, site } from './data'
 import { TaskView, Editor, ComposeNote, ConfirmRemove, startDraft } from './editor'
 import type { Draft } from './editor'
+import { Capture, CaptureButton } from './capture'
+import type { InputMode } from './capture'
+import { organize } from './intake'
 import type { Space } from './data'
 import type { Preferences } from './dialogs'
 const tabs = [
@@ -61,6 +64,7 @@ type Tool =
   | 'decision'
   | 'member'
   | 'create'
+  | 'capture'
   | 'edit'
   | 'remove'
   | 'message'
@@ -252,7 +256,22 @@ export function App() {
   const personal = !site && !demo
   const [{ tab, task }, route] = useState(initialRoute)
   const [prefs, style] = useState<Preferences>(() => ({ ...defaults, ...saved('luma.focus.style', {}) }))
-  const [tool, setTool] = useState<Tool>(null)
+  const [entry] = useState(() =>
+    !site && !embedded ? new URL(location.href).searchParams.get('capture') : null,
+  )
+  const [quick, setQuick] = useState<{ mode: InputMode; previous?: Task }>(() => ({
+    mode: entry === 'demo' ? 'sample' : 'text',
+  }))
+  const [tool, setTool] = useState<Tool>(() => (entry === 'demo' || entry === 'text' ? 'capture' : null))
+  useEffect(() => {
+    if (entry !== 'demo' && entry !== 'text') return
+    const url = new URL(location.href)
+    url.searchParams.delete('capture')
+    try {
+      history.replaceState(history.state, '', url)
+    } catch {}
+  }, [entry])
+  const [captureDraft, remember] = useState('')
   const [filter, filterBy] = useState('')
   const [member, display] = useState('')
   const [item, setItem] = useState<Pending | null>(null)
@@ -373,6 +392,7 @@ export function App() {
     popup('decision')
   }
   const switchSpace = (s: Space) => {
+    remember('')
     data.setSpace(s)
     go('progress')
     writeDraft(null)
@@ -454,7 +474,39 @@ export function App() {
     start(null)
     popup('create')
   }
-  const create = () => compose()
+  const capture = (mode: InputMode, previous?: Task) => {
+    if (live && connection !== 'open') {
+      notify('请先重新连接本机服务。', data.refresh, '重试')
+      return
+    }
+    setQuick({ mode, previous })
+    start(null)
+    popup('capture')
+  }
+  const captureButton = <CaptureButton activate={(mode) => capture(mode)} draft={!!captureDraft} />
+  const quickSave = (t: Task) => {
+    remember('')
+    go('progress')
+    notify(
+      (demo ? '示例已记下' : '已记下') + ' · ' + t.title,
+      async () => {
+        try {
+          await mutate({ op: 'task_remove', values: { task: t.id, rev: t.rev } })
+          notify('已撤销添加')
+        } catch (err) {
+          fail(err)
+        }
+      },
+      '撤销',
+    )
+  }
+  const personalCapture = () => {
+    data.setSpace('shared')
+    remember('')
+    writeDraft(null)
+    filterBy('')
+    move({ tab: 'progress', task: '' })
+  }
   const edit = (t: Task) => {
     start(t)
     retainEdit(null)
@@ -513,7 +565,8 @@ export function App() {
       ) {
         if (e.key.toLowerCase() === 'n') {
           e.preventDefault()
-          create()
+          if (e.shiftKey) compose()
+          else capture('text')
         }
         if (e.key === '/') {
           e.preventDefault()
@@ -532,7 +585,7 @@ export function App() {
       window.removeEventListener('popstate', pop)
       document.removeEventListener('pointerdown', off)
     }
-  }, [tab, task, tool, menu, connection, b.version, live])
+  }, [tab, task, tool, menu, connection, b.version, live, draft, filter])
   useEffect(() => {
     if (
       item &&
@@ -595,11 +648,7 @@ export function App() {
             )}
           </button>
         ))}
-      {bottom && (
-        <button aria-label="添加任务" className="quick-add" onClick={create}>
-          <Plus />
-        </button>
-      )}
+      {bottom && captureButton}
     </nav>
   )
   const spaceMenu = (
@@ -862,17 +911,7 @@ export function App() {
             data-shortcut={/Mac|iPod|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}
           />
         </button>
-        {!mobile && (
-          <button
-            className="primary-button create-task"
-            aria-keyshortcuts="N"
-            onClick={create}
-            title="添加任务 (N)"
-          >
-            <Plus />
-            添加任务
-          </button>
-        )}
+        {!mobile && captureButton}
       </div>
     </header>
   )
@@ -912,8 +951,8 @@ export function App() {
               : tab === 'people'
                 ? '使用协作包接入助手，共用一份任务列表。'
                 : site
-                  ? '写下目标，自己处理或交给助手。'
-                  : '输入一句话就能开始，任务将保存在此浏览器中。'}
+                  ? '说说你的目标，整理好就能交给助手。'
+                  : '说句话或打几个字，任务会保存在此浏览器中。'}
       </p>
       {filter ? (
         <button className="soft-button" onClick={() => chooseFilter('')}>
@@ -925,9 +964,9 @@ export function App() {
           接入助手
         </button>
       ) : tab === 'progress' ? (
-        <button className="primary-button" onClick={create}>
-          <Plus />
-          添加任务
+        <button className="soft-button" onClick={() => capture('text')}>
+          <MessageSquareMore />
+          写下第一件事
         </button>
       ) : (
         <button className="soft-button" onClick={() => go('progress')}>
@@ -1032,6 +1071,7 @@ export function App() {
       dual={dual}
       answer={ask}
       edit={() => edit(selected)}
+      clarify={() => capture('text', selected)}
       add={() => {
         start(selected)
         popup('message')
@@ -1172,6 +1212,51 @@ export function App() {
           </div>
         </Modal>
       )}
+      {tool === 'capture' && (
+        <Capture
+          board={b}
+          mode={quick.mode}
+          previous={quick.previous}
+          shared={connected}
+          demo={demo}
+          draft={captureDraft}
+          preference={filter || undefined}
+          write={mutate}
+          leave={(s) => {
+            if (!quick.previous) remember(s)
+            close()
+          }}
+          manual={(s) => {
+            if (s.trim()) {
+              const hint = organize(s.trim(), b.people)
+              writeDraft({
+                ...startDraft(connected, filter || undefined),
+                title: hint.title,
+                steps: hint.steps,
+                goal: s.trim() === hint.title ? '' : s.trim(),
+              })
+              start(null)
+              popup('create')
+            } else compose()
+            remember('')
+          }}
+          edit={edit}
+          inspect={see}
+          quickSave={quickSave}
+          recorded={(t) => {
+            if (!quick.previous) remember('')
+            filterBy('')
+            expand(false)
+            move({ tab: 'progress', task: dual ? t.id : '' })
+            scroll()
+          }}
+          finish={(message, t) => {
+            go('progress')
+            notify(message, t ? () => see(t) : undefined, t ? '查看' : undefined)
+          }}
+          switchPersonal={demo && !site ? personalCapture : undefined}
+        />
+      )}
       {(tool === 'create' || tool === 'edit') && (
         <Editor
           board={b}
@@ -1189,16 +1274,7 @@ export function App() {
           }
           demo={demo}
           online={connected}
-          toPrivate={
-            tool === 'create' && demo && !site
-              ? () => {
-                  data.setSpace('shared')
-                  writeDraft(null)
-                  filterBy('')
-                  move({ tab: 'progress', task: '' })
-                }
-              : undefined
-          }
+          toPrivate={tool === 'create' && demo && !site ? personalCapture : undefined}
           write={mutate}
           done={savedTask}
           remove={

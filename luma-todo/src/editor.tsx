@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import { newId, canEdit, completeCount, Issue, person, selfManaged, status } from './state'
 import type { Board, Op, Task, Step, Pending } from './state'
-import { Modal, FaceArt, Detail, Picture, Meter } from './parts'
+import { Modal, FaceArt, Detail, Picture, Meter, Facts } from './parts'
 
 export type Writer = (op: Op) => Promise<{ board: Board; stored: boolean }>
 export type Draft = { title: string; goal: string; steps: string[]; owner: string }
@@ -88,6 +88,9 @@ export function Editor({
           goal: goal.trim(),
           owner: owner || null,
           steps: steps.map((s) => s.trim()).filter(Boolean),
+          ...(t && t.goal === (goal.trim() || title.trim())
+            ? { facts: t.facts, clarify: t.clarify }
+            : {}),
         },
       })
       done(
@@ -397,10 +400,11 @@ type ViewProps = {
   answer: (p: Pending) => void
   edit: () => void
   add: () => void
+  clarify: () => void
   tick: (t: Task, s: Step) => void
   withdraw: (t: Task, s: Step) => void
 }
-export function TaskView({ b, t, dual, answer, edit, add, tick, withdraw }: ViewProps) {
+export function TaskView({ b, t, dual, answer, edit, add, clarify, tick, withdraw }: ViewProps) {
   const self = selfManaged(t)
   const finished = status(t) === 'done'
   const can = canEdit(t)
@@ -450,7 +454,21 @@ export function TaskView({ b, t, dual, answer, edit, add, tick, withdraw }: View
                   <h2>{t.title}</h2>
                 </div>
               </div>
+              <Facts task={t} />
               {t.goal !== t.title && <p className="goal">{t.goal}</p>}
+              {t.facts && !t.clarify && !finished && t.goal.length < 478 && (
+                <button className="append-intake" onClick={clarify}>
+                  <MessageSquarePlus />
+                  补一句
+                </button>
+              )}
+              {!!t.clarify && !finished && (
+                <button className="intake-question" onClick={clarify}>
+                  <img src={window.__ART__.mark} alt="" width="24" height="24" />
+                  <span>{t.clarify}</span>
+                  <b>补充</b>
+                </button>
+              )}
               {t.updates?.length ? (
                 <aside className="updates">
                   <h3>你的补充</h3>
