@@ -1,0 +1,43 @@
+{
+  "name": "luma-ui-design",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Luma UI components, adaptive layouts and a personal and collaborative task board.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SteveLaiTVT/ui-design.git"
+  },
+  "engines": {
+    "node": ">=24",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "luma-ui",
+    "luma-layouts",
+    "luma-todo"
+  ],
+  "scripts": {
+    "build": "npm run build -w luma-ui && npm run build:offline -w luma-ui && npm run build -w luma-layouts && npm run build -w luma-todo && node scripts/assemble.mjs",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "dev:ui": "npm run dev -w luma-ui",
+    "start:todo": "node luma-todo/release/luma.mjs",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test -w luma-ui && node scripts/check.mjs",
+    "test:browser": "node scripts/browser.mjs",
+    "test:mcp": "npm run test:mcp -w luma-todo",
+    "book": "npm run build:book -w luma-ui",
+    "release": "npm run build && npm run book && npm run package:offline -w luma-ui && node scripts/assemble.mjs --release && npm test",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
