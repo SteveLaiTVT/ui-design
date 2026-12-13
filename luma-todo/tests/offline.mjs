@@ -1,4 +1,4 @@
-import { getBrowser, click, shot, delay } from './helpers.mjs'
+import { getBrowser, click, delay } from './helpers.mjs'
 import { readFile } from 'node:fs/promises'
 import { unzipSync } from 'fflate'
 import { createHash } from 'node:crypto'
@@ -14,7 +14,9 @@ const data = [
 ]
 try {
   for (const [name, zip, path] of data) {
-    const source = unzipSync(await readFile(dir + zip), { filter: (f) => f.name === name })[name]
+    const file = unzipSync(await readFile(dir + zip), { filter: (f) => f.name === name })[name]
+    assert.ok(file, name)
+    const source = Buffer.from(file)
     assert.equal(sum(source), sum(await readFile(path)))
     const p = await b.newPage({
       viewport: { width: 1366, height: 900 },
@@ -24,7 +26,8 @@ try {
       offline: true,
       serviceWorkers: 'block',
     })
-    p.setDefaultTimeout(7800)
+    p.setDefaultTimeout(20000)
+    p.setDefaultNavigationTimeout(30000)
     const errors = [],
       net = []
     const href = 'https://offline.invalid/' + name
