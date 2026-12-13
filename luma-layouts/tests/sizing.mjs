@@ -76,6 +76,7 @@ try {
   for (const [key, values] of unique.entries())
     console.log(key, values[0], values[values.length - 1], values.length)
   assert.deepEqual(issues, [])
+  assert.equal(unique.size, 0)
   await p.close()
 } finally {
   await b.close()

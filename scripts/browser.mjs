@@ -30,6 +30,7 @@ try {
   if (!selection || selection === '--full') {
     const { checkGallery } = await import('./gallery-test.mjs')
     await checkGallery(app.url)
+    await import('./archive-test.mjs')
   }
   for (const [name, tests] of Object.entries(tasks)) {
     const cwd = 'luma-' + name

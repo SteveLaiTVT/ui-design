@@ -78,6 +78,8 @@ try {
     await wait()
   }
   await p.close()
+  assert.deepEqual(issues, [])
+  assert.deepEqual(failures, [])
   console.log('measured', geometry.length, 'issues', issues.length, JSON.stringify(issues).slice(0, 370))
   console.log(
     'needs review',
